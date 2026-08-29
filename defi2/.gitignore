@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/cache/
+
+# Données sources volumineuses (régénérables via src/analyze.py)
+# On garde seulement le JSON consolidé dans data/processed/
+data/raw/owid_co2.csv
+data/raw/iea_bioenergy.csv
+data/raw/wb_*.json
+data/raw/cw_*.json
+data/raw/wdpca_*.csv
+data/raw/wdpca_*.parquet
+data/raw/wdpca_*.geojson
+data/raw/owid_renewables_share.html
+data/raw/power_*.csv
+data/raw/cckp_*.csv
+data/raw/pp_api_test.json
+
+# Rapports locaux et binaires
+*.zip
+*.pptx.bak
