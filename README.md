@@ -7,7 +7,7 @@ Dépôt général regroupant les participations aux **Data Challenges du Togo AI
 
 ```text
 .
-├── dashboards/
+├── env_defi/
 │   ├── defi1/                 # Environnement — Accès à l'eau potable (Streamlit)
 │   │   ├── app.py             # lanceur Streamlit
 │   │   ├── dashboard/         # application + assets (carte, KPI)
@@ -36,8 +36,8 @@ Dépôt général regroupant les participations aux **Data Challenges du Togo AI
 
 | Thème | Défi | Dossier | Livrables |
 |-------|------|---------|-----------|
-| Environnement | Défi 1 — Accès à l'eau potable au Togo | `dashboards/defi1/` | Dashboard Streamlit · rapport PPTX + PDF |
-| Environnement | Défi 2 — Énergie & transition écologique | `dashboards/defi2/` | Dashboard Streamlit · rapport PPTX + PDF |
+| Environnement | Défi 1 — Accès à l'eau potable au Togo | `env_defi/defi1/` | Dashboard Streamlit · rapport PPTX + PDF |
+| Environnement | Défi 2 — Énergie & transition écologique | `env_defi/defi2/` | Dashboard Streamlit · rapport PPTX + PDF |
 | Économie numérique | Défi 1 — Connectivité & inclusion numérique | `eco_num/def1/` | Dashboard Streamlit 11 vues (fr/en/ee) · rapport 10 slides |
 
 Chaque projet suit la même architecture : `app.py` (lanceur), `dashboard/app.py`
@@ -47,13 +47,13 @@ Chaque projet suit la même architecture : `app.py` (lanceur), `dashboard/app.py
 
 ---
 
-## 1. Environnement — Défi 1 : Accès à l'eau potable (`dashboards/defi1/`)
+## 1. Environnement — Défi 1 : Accès à l'eau potable (`env_defi/defi1/`)
 
 Projet analytique construit à partir des données ouvertes TdE, COSO, INSEED et
 ISRI-TG.
 
 ```bash
-cd dashboards/defi1
+cd env_defi/defi1
 pip install -r requirements.txt
 python3 src/analyze.py     # régénère les indicateurs
 streamlit run app.py
@@ -64,13 +64,13 @@ streamlit run app.py
 cibler les premières visites terrain et devra être remplacé par des observations
 répétées pour produire un taux régional fiable.
 
-## 2. Environnement — Défi 2 : Énergie & Transition Écologique (`dashboards/defi2/`)
+## 2. Environnement — Défi 2 : Énergie & Transition Écologique (`env_defi/defi2/`)
 
 Diagnostic data-driven de l'accès à l'électricité, de la cuisson propre et des
 53 forêts classées, avec scénarios 2030.
 
 ```bash
-cd dashboards/defi2
+cd env_defi/defi2
 pip install -r requirements.txt
 python3 src/analyze.py
 python3 src/build_pptx.py
@@ -112,7 +112,7 @@ Banque mondiale (WDI + Global Findex).
 
 ## Conventions du monorepo
 
-- Les dashboards Environnement sont rangés dans `dashboards/defiN/` ; les autres
+- Les dashboards Environnement sont rangés dans `env_defi/defiN/` ; les autres
   thèmes suivent `<theme>/<defi>/` (ex. `eco_num/def1/`).
 - Ne jamais committer les données brutes volumineuses (`data/raw/`) : elles sont
   régénérables via `data/download_*.py` (règles dans les `.gitignore`).
