@@ -91,3 +91,27 @@ python3 src/build_pptx.py              # reports/rapport.pptx (+ PDF)
 ## Licence
 
 Code : MIT · Données : CC-BY 4.0 (géoportail togolais, WorldPop, Banque mondiale)
+
+## Déploiement sur Streamlit Community Cloud
+
+1. Pousser le dépôt sur GitHub (déjà fait : `JosherenPro/togo-ai-lab-challenges`).
+2. Aller sur [share.streamlit.io](https://share.streamlit.io) → **Create app** →
+   *Yup, I have an app*.
+3. Renseigner :
+   - **Repository** : `JosherenPro/togo-ai-lab-challenges`
+   - **Branch** : `main`
+   - **Main file path** : `eco_num/def1/app.py`
+4. (Optionnel) **Advanced settings** : Python `3.12`, aucun secret requis.
+5. Cliquer **Deploy** ; choisir éventuellement un sous-domaine, ex. `togo-eco-num`
+   → `https://togo-eco-num.streamlit.app`.
+
+Notes :
+
+- Streamlit Cloud cherche les dépendances dans le dossier de l'entrypoint
+  d'abord, puis à la racine du dépôt : ici il utilisera
+  `eco_num/def1/requirements.txt` (streamlit, pandas, plotly, folium,
+  streamlit-folium, geopandas…).
+- Le thème de `eco_num/def1/.streamlit/config.toml` s'applique en local ; en
+  ligne, l'essentiel du style est déjà injecté via le CSS du dashboard.
+- Aucune donnée brute n'est nécessaire : `dashboard/assets/` et
+  `data/processed/indicators.json` sont versionnés.
