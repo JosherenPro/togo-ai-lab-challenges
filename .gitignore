@@ -32,7 +32,7 @@ venv.bak/
 
 # Streamlit secrets (keep config.toml, ignore sensitive credentials if any)
 .streamlit/secrets.toml
-dashboard/.streamlit/secrets.toml
+dashboards/defi1/dashboard/.streamlit/secrets.toml
 
 # IDEs & Operating Systems
 .idea/
@@ -53,7 +53,7 @@ Thumbs.db
 .coverage
 htmlcov/
 _st_shots/
-dashboard/_st_shots/
+dashboards/defi1/dashboard/_st_shots/
 report_preview/
 .firecrawl/
 .devcontainer/
@@ -64,23 +64,26 @@ verify_ui.py
 AGENTS.md
 scripts/
 docs/
-reports/*
-!reports/rapport.pptx
-!reports/rapport.pdf
-src/reporting/
-dashboard/README.md
-dashboard/.streamlit/
+dashboards/defi1/reports/*
+!dashboards/defi1/reports/rapport.pptx
+!dashboards/defi1/reports/rapport.pdf
+dashboards/defi1/src/reporting/
+dashboards/defi1/dashboard/README.md
+dashboards/defi1/dashboard/.streamlit/
 rapport.pptx
 *.zip
-dashboard/assets/regions.csv
-!reports/rapport.pptx
+dashboards/defi1/dashboard/assets/regions.csv
 
 # --- Monorepo Togo AI Lab : données brutes régénérables des sous-projets ---
 eco_num/def1/data/raw/geodata/indicateur_*.json
-defi2/data/raw/indicators-tgo.csv
+dashboards/defi2/data/raw/indicators-tgo.csv
 **/reports/report_imgs/
 **/reports/report_imgs
 
 # Inclure les rapports finaux malgré le motif rapport.pptx global
-!defi2/reports/rapport.pptx
+!dashboards/defi2/reports/rapport.pptx
 !eco_num/def1/reports/rapport.pptx
+
+# Exceptions rapports Défi 1 (doivent suivre la règle globale rapport.pptx)
+!dashboards/defi1/reports/rapport.pptx
+!dashboards/defi1/reports/rapport.pdf
