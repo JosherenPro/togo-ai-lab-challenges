@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
+
+# Données brutes volumineuses (régénérables via data/download_*.py)
+data/raw/geodata/agences_*.geojson
+data/raw/geodata/agents_mobile_money.geojson
+data/raw/geodata/routes.geojson
+data/raw/geodata/ecoles_primaires.geojson
+data/raw/geodata/marches.geojson
+data/raw/geodata/banques.geojson
+data/raw/geodata/microfinance.geojson
+data/raw/geodata/poste.geojson
+data/raw/geodata/subdivisions.json
+data/raw/geodata/open_data_config.json
+data/raw/population/*.tif
+data/raw/worldbank/
+
+# Rapports binaires et archives
+*.zip
+.reports/

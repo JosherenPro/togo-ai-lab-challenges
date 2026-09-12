@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "datacenters",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "etab_nom": "Lomé Data Center (LDC)", "etab_adresse": "Lome Data Center (LDC), GTA", "annee_creation": 2022, "activite_statut": "{Construit et Utilise}", "region": "Maritime", "prefecture": "Golfe", "commune": "Golfe 3" }, "geometry": { "type": "Point", "coordinates": [ 1.21151643, 6.19248591 ] } },
+{ "type": "Feature", "properties": { "etab_nom": "E-Gouv NOC", "etab_adresse": "E-Gouv NOC, Nyekonakpoe", "annee_creation": 2016, "activite_statut": "{Construit et Utilise}", "region": "Maritime", "prefecture": "Golfe", "commune": "Golfe 4" }, "geometry": { "type": "Point", "coordinates": [ 1.21105003, 6.12869725 ] } },
+{ "type": "Feature", "properties": { "etab_nom": "Cloud & Racks - Café Informatique", "etab_adresse": "Cloud & Racks - Cafe Informatique, Avenou", "annee_creation": 2021, "activite_statut": "{Construit et Utilise}", "region": "Maritime", "prefecture": "Golfe", "commune": "Golfe 5" }, "geometry": { "type": "Point", "coordinates": [ 1.19162663, 6.1702987 ] } }
+]
+}
