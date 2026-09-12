@@ -532,7 +532,7 @@ search_query = st.sidebar.text_input(
 )
 
 basemap_option = st.sidebar.radio(
-    "Fond cartographique", ["CartoDB Positron · en ligne", "Sans fond · hors ligne"],
+    "Fond cartographique", ["Fond clair épuré · en ligne", "Sans fond · hors ligne"],
     index=0, help="Le mode hors ligne conserve les cantons et ouvrages sans appeler de tuiles externes.",
     key="filter_basemap",
 )
@@ -663,12 +663,17 @@ def bar(x, y, color, height=280):
     fig.update_layout(height=height, margin=dict(t=25, r=10, b=25, l=35), showlegend=False)
     return style_figure(fig)
 
-def folium_map(mode, points, region_filters=None, fri_filters=None, basemap="CartoDB Positron · en ligne"):
-    tiles = "CartoDB positron" if basemap.startswith("CartoDB") else None
+def folium_map(mode, points, region_filters=None, fri_filters=None, basemap="Fond clair épuré · en ligne"):
     fmap = folium.Map(
         location=[8.6, 1.0], zoom_start=7, min_zoom=6, max_zoom=12,
-        tiles=tiles, control_scale=True, prefer_canvas=True,
+        tiles=None, control_scale=True, prefer_canvas=True,
     )
+    if not basemap.startswith("Sans fond"):
+        folium.TileLayer(
+            tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+            attr="Esri, HERE, Garmin, NGA, USGS",
+            name="Fond clair épuré (Esri)",
+        ).add_to(fmap)
     cantons = json.load(open(os.path.join(AST, "cantons.geojson"), encoding="utf-8"))
     if region_filters and set(region_filters) != set(R["labels"]):
         cantons["features"] = [f for f in cantons["features"] if f["properties"].get("region") in region_filters]

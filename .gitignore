@@ -74,3 +74,13 @@ rapport.pptx
 *.zip
 dashboard/assets/regions.csv
 !reports/rapport.pptx
+
+# --- Monorepo Togo AI Lab : données brutes régénérables des sous-projets ---
+eco_num/def1/data/raw/geodata/indicateur_*.json
+defi2/data/raw/indicators-tgo.csv
+**/reports/report_imgs/
+**/reports/report_imgs
+
+# Inclure les rapports finaux malgré le motif rapport.pptx global
+!defi2/reports/rapport.pptx
+!eco_num/def1/reports/rapport.pptx
