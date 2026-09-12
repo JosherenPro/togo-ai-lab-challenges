@@ -1,0 +1,8 @@
+streamlit==1.57.0
+pandas
+numpy
+plotly
+geopandas
+shapely
+pyproj
+folium
