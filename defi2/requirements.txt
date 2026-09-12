@@ -5,3 +5,4 @@ plotly
 geopandas
 shapely
 pyproj
+folium

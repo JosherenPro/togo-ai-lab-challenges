@@ -15,12 +15,12 @@ nationales. Ce projet propose un diagnostic data-driven et un plan d'action.
 | Fichier / Dossier | Rôle |
 |-------------------|------|
 | `app.py` | Lanceur Streamlit Cloud (redirige vers `dashboard/`) |
-| `dashboard/app.py` | Application Streamlit 9 onglets (charte Togo AI Lab) |
+| `dashboard/app.py` | Application Streamlit 9 onglets, disponible en français, anglais et eʋegbe |
 | `src/analyze.py` | Pipeline d'analyse (6 datasets → `data/processed/`) |
 | `src/build_pptx.py` | Génération rapport PowerPoint (10 slides) |
 | `data/processed/indicators.json` | KPI consolidés (320 KB) |
 | `dashboard/assets/` | GeoJSON forêts classées, logo, favicon |
-| `DEFI.md` | Problème + 20 axes d'analyse |
+| `DEFI.md` | Problème, objectifs officiels et axes complémentaires |
 
 ## 6 datasets officiels utilisés
 
@@ -40,6 +40,12 @@ streamlit run app.py
 
 Le dashboard est accessible sur http://localhost:8501.
 
+### Langues
+
+L'interface principale est disponible en français, anglais et eʋegbe. Utiliser
+le sélecteur **Langue / Language / Gbegbɔgblɔ** dans la barre latérale ; le
+choix est conservé pendant la session.
+
 ## Régénération des données
 
 ```bash
@@ -52,7 +58,7 @@ python3 src/analyze.py   # consomme data/raw/ → produit data/processed/
 - Polices : Poppins (corps) · Space Grotesk (titres)
 - Logo Togo AI Lab : `dashboard/assets/logo-datalab.png`
 
-## 20 axes d'analyse couverts
+## Axes d'analyse exploratoires
 
 - **6 objectifs officiels** (accès élec, cuisson, émissions, climat, forêts, recommandations)
 - **3.1** Mix énergétique & potentiel renouvelable
@@ -61,7 +67,7 @@ python3 src/analyze.py   # consomme data/raw/ → produit data/processed/
 - **3.4** Genre (collecte de bois, scolarisation)
 - **3.5** Résilience climatique
 - **3.6** Finance carbone (REDD+)
-- **3.7-3.20** Scénarios, démographie, économie circulaire, SHS PAYG, etc.
+- **3.7-3.20** Pistes complémentaires (scénarios, démographie, économie circulaire, SHS PAYG, etc.) ; elles ne remplacent pas les six objectifs officiels.
 
 ## Licence
 

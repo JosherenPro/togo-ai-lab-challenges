@@ -132,7 +132,7 @@ Pour transformer ce diagnostic en outil d'aide à la décision stratégique, le 
 | Rapport de restitution | PowerPoint `.pptx` | ≤ 10 slides |
 | (Bonus) Code source | GitHub public | Reproductible |
 
-**Règles** : 13 soumissions max par challenger · Formats acceptés : ZIP + PPTX.
+**Règles** : 3 soumissions maximum par challenger · Formats acceptés : ZIP + PPTX.
 
 ---
 

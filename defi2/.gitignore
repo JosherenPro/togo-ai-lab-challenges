@@ -32,3 +32,5 @@ data/raw/pp_api_test.json
 # Rapports locaux et binaires
 *.zip
 *.pptx.bak
+.firecrawl/
+.vercel

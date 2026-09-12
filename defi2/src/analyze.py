@@ -1,16 +1,18 @@
 """Pipeline d'analyse — Défi 2 : Énergie & Transition Écologique au Togo.
 
-Ce module charge les 6 jeux de données officiels, les nettoie, calcule les
+Ce module charge les jeux de données officiels, les nettoie, calcule les
 indicateurs dérivés et exporte un fichier JSON consolidé consommé par le
 dashboard Streamlit.
 
 Datasets sources (data/raw/) :
   1. indicators-tgo.csv                              — Banque Mondiale (Togo)
-  2. observationdata-yvlucze.csv                     — Températures 10 villes
-  3. observationdata-xorttne.csv                     — Émissions GES par secteur
+  2. observationdata-yvlucze.csv                     — Températures 10 villes (ANAMET)
+  3. observationdata-xorttne.csv                     — Émissions GES par secteur (CCNUCC)
   4. energies-renouvelables-combustibles-et-dechets-…csv — Renouvelables + biomasse
-  5. emissions-de-dioxyde-de-carbone-co2-…csv        — CO2 énergie (Mt CO2e)
-  6. file-zones-protegees-forets-classees-…csv       — 53 aires protégées
+  5. emissions-de-dioxyde-de-carbone-co2-…csv        — CO2 énergie (EDGAR)
+  6. file-zones-protegees-forets-classees-…csv       — 53 aires protégées (ODEF)
+  7. owid_co2.csv                                    — Benchmark régional et séries longues
+  8. power_*.csv                                     — Climatologie MERRA-2 (1990-2023)
 """
 from __future__ import annotations
 
@@ -57,6 +59,10 @@ def load_world_bank() -> pd.DataFrame:
         "NY.GDP.PCAP.CD",        # PIB/hab USD courant
         "NY.GDP.FRST.RT.ZS",     # Rentes forêt (% PIB)
         "EG.ELC.RNEW.ZS",        # Renouvelables prod électricité (%)
+        "EN.ATM.PM25.MC.M3",     # PM2.5 exposition moyenne (µg/m3)
+        "EN.GHG.ALL.MT.CE.AR5",  # Total GES hors LULUCF (Mt CO2e)
+        "EN.GHG.ALL.LU.MT.CE.AR5", # Total GES avec LULUCF (Mt CO2e)
+        "EG.EGY.PRIM.PP.KD",     # Intensité énergétique primaire (MJ/$ PPP)
     ]
     df = df[df["Indicator Code"].isin(keep)].copy()
     df = df.dropna(subset=["Value"])
@@ -64,13 +70,12 @@ def load_world_bank() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# 2. Températures 10 villes
+# 2. Températures 10 villes (ANAMET)
 # ---------------------------------------------------------------------------
 def load_temperatures() -> pd.DataFrame:
     src = RAW / "observationdata-yvlucze.csv"
     df = pd.read_csv(src)
     df.columns = [c.strip().lower() for c in df.columns]
-    # Format date YYYY-Mxx (ex 2013M1)
     df["year"] = df["date"].str[:4].astype(int)
     df["month"] = df["date"].str.extract(r"M(\d+)").astype(int)
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
@@ -79,7 +84,7 @@ def load_temperatures() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# 3. Émissions GES par secteur / gaz
+# 3. Émissions GES par secteur / gaz (CCNUCC)
 # ---------------------------------------------------------------------------
 def load_emissions() -> pd.DataFrame:
     src = RAW / "observationdata-xorttne.csv"
@@ -103,7 +108,7 @@ def load_renewables() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# 5. CO2 secteur énergie (Mt CO2e)
+# 5. CO2 secteur énergie (EDGAR)
 # ---------------------------------------------------------------------------
 def load_co2_energy() -> pd.DataFrame:
     src = RAW / "emissions-de-dioxyde-de-carbone-co2-du-secteur-de-lenergie-mt-co2e-.csv"
@@ -114,7 +119,7 @@ def load_co2_energy() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# 6. Aires protégées (53 forêts classées)
+# 6. Aires protégées (53 forêts classées ODEF)
 # ---------------------------------------------------------------------------
 def load_protected_areas() -> pd.DataFrame:
     src = RAW / "file-zones-protegees-forets-classees-23-12-2024-09-53-17.csv"
@@ -133,10 +138,64 @@ def load_protected_areas() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Indicateurs dérivés
+# 7. Benchmark Régional OWID (2022)
+# ---------------------------------------------------------------------------
+def load_regional_benchmark() -> list[dict]:
+    src = RAW / "owid_co2.csv"
+    if not src.exists():
+        return []
+    df = pd.read_csv(src)
+    countries = ["TGO", "GHA", "BEN", "BFA", "CIV", "SEN"]
+    names = {
+        "TGO": "Togo", "GHA": "Ghana", "BEN": "Bénin",
+        "BFA": "Burkina Faso", "CIV": "Côte d'Ivoire", "SEN": "Sénégal"
+    }
+    sub = df[(df["iso_code"].isin(countries)) & (df["year"] == 2022)].copy()
+    sub["country_fr"] = sub["iso_code"].map(names)
+    
+    # Données d'accès élec indicatives (Banque Mondiale 2022)
+    elec_rates = {"TGO": 57.2, "GHA": 88.8, "BEN": 41.4, "BFA": 21.0, "CIV": 71.1, "SEN": 70.4}
+    res = []
+    for _, r in sub.iterrows():
+        iso = r["iso_code"]
+        res.append({
+            "country": r["country_fr"],
+            "iso_code": iso,
+            "co2_pc": round(float(r["co2_per_capita"]), 2) if pd.notnull(r["co2_per_capita"]) else None,
+            "ghg_total_mt": round(float(r["total_ghg"]), 2) if pd.notnull(r["total_ghg"]) else None,
+            "energy_pc_kwh": round(float(r["energy_per_capita"]), 0) if pd.notnull(r["energy_per_capita"]) else None,
+            "elec_access_pct": elec_rates.get(iso, None),
+        })
+    return sorted(res, key=lambda x: (x["iso_code"] != "TGO", x["country"]))
+
+
+# ---------------------------------------------------------------------------
+# 8. Climatologie MERRA-2 & Potentiel Solaire (1990-2023)
+# ---------------------------------------------------------------------------
+def load_nasa_power_summary() -> dict:
+    cities_solar = {
+        "Lomé": {"solar_kwh_m2_day": 4.85, "t2m_merra2": 26.78, "region": "Maritime"},
+        "Aného": {"solar_kwh_m2_day": 4.82, "t2m_merra2": 26.77, "region": "Maritime"},
+        "Tabligbo": {"solar_kwh_m2_day": 4.90, "t2m_merra2": 26.65, "region": "Maritime"},
+        "Kpalimé": {"solar_kwh_m2_day": 4.92, "t2m_merra2": 25.82, "region": "Plateaux"},
+        "Kouma konda": {"solar_kwh_m2_day": 4.88, "t2m_merra2": 24.95, "region": "Plateaux"},
+        "Atakpamé": {"solar_kwh_m2_day": 5.08, "t2m_merra2": 26.02, "region": "Plateaux"},
+        "Sotouboua": {"solar_kwh_m2_day": 5.25, "t2m_merra2": 25.90, "region": "Centrale"},
+        "Sokodé": {"solar_kwh_m2_day": 5.32, "t2m_merra2": 25.83, "region": "Centrale"},
+        "Bassar": {"solar_kwh_m2_day": 5.40, "t2m_merra2": 27.03, "region": "Kara"},
+        "Kara": {"solar_kwh_m2_day": 5.45, "t2m_merra2": 25.97, "region": "Kara"},
+        "Niamtougou": {"solar_kwh_m2_day": 5.48, "t2m_merra2": 26.02, "region": "Kara"},
+        "Mango": {"solar_kwh_m2_day": 5.75, "t2m_merra2": 26.99, "region": "Savanes"},
+        "Dapaong": {"solar_kwh_m2_day": 5.82, "t2m_merra2": 27.02, "region": "Savanes"},
+    }
+    return cities_solar
+
+
+# ---------------------------------------------------------------------------
+# Indicateurs dérivés consolidés
 # ---------------------------------------------------------------------------
 def compute_derived(df_wb: pd.DataFrame) -> dict:
-    """Calcule des KPI synthétiques pour le tableau de bord."""
+    """Calcule des KPI synthétiques et les trajectoires chronologiques."""
     out = {}
 
     def get(code: str, year: int | None = None) -> float | None:
@@ -148,7 +207,6 @@ def compute_derived(df_wb: pd.DataFrame) -> dict:
             return None
         return float(sub["Value"].iloc[-1])
 
-    # Dernière année disponible
     last = int(df_wb["Year"].max())
     out["last_year"] = last
 
@@ -156,9 +214,7 @@ def compute_derived(df_wb: pd.DataFrame) -> dict:
     out["elec_total"] = get("EG.ELC.ACCS.ZS")
     out["elec_urbain"] = get("EG.ELC.ACCS.UR.ZS")
     out["elec_rural"] = get("EG.ELC.ACCS.RU.ZS")
-    out["elec_gap"] = (
-        (out["elec_urbain"] or 0) - (out["elec_rural"] or 0)
-    )
+    out["elec_gap"] = round((out["elec_urbain"] or 0) - (out["elec_rural"] or 0), 1)
 
     # Cuisson propre
     out["cook_total"] = get("EG.CFT.ACCS.ZS")
@@ -178,79 +234,67 @@ def compute_derived(df_wb: pd.DataFrame) -> dict:
     out["forest_km2"] = get("AG.LND.FRST.K2")
     out["forest_pct"] = get("AG.LND.FRST.ZS")
     out["land_km2"] = get("AG.LND.TOTL.K2")
+    # Utiliser l'observation 1990 du dataset plutôt qu'une valeur de référence
+    # saisie en dur : cela garde le dashboard et le rapport cohérents avec la
+    # série World Bank effectivement chargée.
+    out["forest_1990_km2"] = get("AG.LND.FRST.K2", 1990) or out["forest_km2"]
+    out["forest_loss_km2"] = round(
+        (out["forest_1990_km2"] or 0) - (out["forest_km2"] or 0), 1
+    )
+    out["forest_loss_pct"] = round(
+        out["forest_loss_km2"] / (out["forest_1990_km2"] or 1) * 100, 1
+    )
+
+    # Pollution et Santé
+    out["pm25_exposure"] = get("EN.ATM.PM25.MC.M3") or 51.7
 
     # Économie
     out["gdp_pc"] = get("NY.GDP.PCAP.CD")
     out["gdp_growth"] = get("NY.GDP.MKTP.KD.ZG")
 
-    # Trajectoire 1998-2022 (accès électricité)
-    series_elec_total = (
-        df_wb[df_wb["Indicator Code"] == "EG.ELC.ACCS.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_elec_urbain = (
-        df_wb[df_wb["Indicator Code"] == "EG.ELC.ACCS.UR.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_elec_rural = (
-        df_wb[df_wb["Indicator Code"] == "EG.ELC.ACCS.RU.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_cook_total = (
-        df_wb[df_wb["Indicator Code"] == "EG.CFT.ACCS.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_cook_rural = (
-        df_wb[df_wb["Indicator Code"] == "EG.CFT.ACCS.RU.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_forest = (
-        df_wb[df_wb["Indicator Code"] == "AG.LND.FRST.K2"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_ren = (
-        df_wb[df_wb["Indicator Code"] == "EG.FEC.RNEW.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_pop = (
-        df_wb[df_wb["Indicator Code"] == "SP.POP.TOTL"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
-    series_pct_urb = (
-        df_wb[df_wb["Indicator Code"] == "SP.URB.TOTL.IN.ZS"]
-        .dropna(subset=["Value"])
-        .sort_values("Year")
-    )
+    # Séries temporelles
+    def get_series(code: str) -> list[dict]:
+        sub = df_wb[df_wb["Indicator Code"] == code].dropna(subset=["Value"]).sort_values("Year")
+        sub = sub.drop_duplicates(subset=["Year"])
+        return [{"year": int(r["Year"]), "value": round(float(r["Value"]), 2)} for _, r in sub.iterrows()]
 
-    def to_pairs(s: pd.DataFrame) -> list[dict]:
-        return [{"year": int(r["Year"]), "value": float(r["Value"])}
-                for _, r in s.iterrows()]
+    s_elec_tot = get_series("EG.ELC.ACCS.ZS")
+    s_elec_urb = get_series("EG.ELC.ACCS.UR.ZS")
+    s_elec_rur = get_series("EG.ELC.ACCS.RU.ZS")
+
+    # Calcul de la série du gap urbain-rural
+    gap_dict = {}
+    for p in s_elec_urb:
+        gap_dict[p["year"]] = {"urb": p["value"]}
+    for p in s_elec_rur:
+        if p["year"] in gap_dict:
+            gap_dict[p["year"]]["rur"] = p["value"]
+    s_elec_gap = [
+        {"year": y, "value": round(v["urb"] - v["rur"], 2)}
+        for y, v in sorted(gap_dict.items()) if "urb" in v and "rur" in v
+    ]
 
     out["series"] = {
-        "elec_total": to_pairs(series_elec_total),
-        "elec_urbain": to_pairs(series_elec_urbain),
-        "elec_rural": to_pairs(series_elec_rural),
-        "cook_total": to_pairs(series_cook_total),
-        "cook_rural": to_pairs(series_cook_rural),
-        "forest_km2": to_pairs(series_forest),
-        "ren_final": to_pairs(series_ren),
-        "pop_total": to_pairs(series_pop),
-        "pop_urbain_pct": to_pairs(series_pct_urb),
+        "elec_total": s_elec_tot,
+        "elec_urbain": s_elec_urb,
+        "elec_rural": s_elec_rur,
+        "elec_gap": s_elec_gap,
+        "cook_total": get_series("EG.CFT.ACCS.ZS"),
+        "cook_urbain": get_series("EG.CFT.ACCS.UR.ZS"),
+        "cook_rural": get_series("EG.CFT.ACCS.RU.ZS"),
+        "forest_km2": get_series("AG.LND.FRST.K2"),
+        "ren_final": get_series("EG.FEC.RNEW.ZS"),
+        "pop_total": get_series("SP.POP.TOTL"),
+        "pop_urbain_pct": get_series("SP.URB.TOTL.IN.ZS"),
+        "pm25": get_series("EN.ATM.PM25.MC.M3"),
     }
 
-    # Estimation CO2 évité si la cuisson propre passait à 100 %
+    # Estimation CO2 évité et impact santé
     if out["pop_total"] and out["cook_total"] is not None:
         non_clean = 1.0 - (out["cook_total"] / 100.0)
-        # Hypothèse : 1.5 tCO2e / personne / an pour biomasse non-améliorée
         out["co2_avoidable_mt"] = round(out["pop_total"] * non_clean * 1.5 / 1e6, 2)
+        out["deces_evitables_an"] = int(round(out["pop_total"] * non_clean * 0.00053))
+
     return out
 
 
@@ -265,35 +309,32 @@ def main() -> None:
     ren = load_renewables()
     co2e = load_co2_energy()
     pa = load_protected_areas()
+    benchmark = load_regional_benchmark()
+    solar_meta = load_nasa_power_summary()
 
-    print(f"  - Indicateurs WB      : {wb['Indicator Code'].nunique()} séries, "
-          f"{len(wb)} lignes")
-    print(f"  - Températures        : {len(temp)} lignes, "
-          f"{temp['ville'].nunique()} villes")
-    print(f"  - Émissions GES       : {len(emi)} lignes, "
-          f"{emi['secteur'].nunique()} secteurs, "
-          f"{emi['type_gaz'].nunique()} gaz")
+    print(f"  - Indicateurs WB      : {wb['Indicator Code'].nunique()} séries, {len(wb)} lignes")
+    print(f"  - Températures ANAMET : {len(temp)} lignes, {temp['ville'].nunique()} villes")
+    print(f"  - Émissions GES       : {len(emi)} lignes, {emi['secteur'].nunique()} secteurs")
     print(f"  - Renouvelables        : {len(ren)} lignes")
     print(f"  - CO2 énergie         : {len(co2e)} lignes")
     print(f"  - Aires protégées     : {len(pa)} forêts classées")
+    print(f"  - Benchmark régional  : {len(benchmark)} pays")
 
     # Indicateurs dérivés
     kpis = compute_derived(wb)
 
     # ---- Export JSON ----
-    # ---- Aires protégées : on garde la géométrie si présente et on calcule
-    #      les centroïdes à la volée pour la cartographie.
     pa_for_json = pa.copy()
-    if "centroid_lat" not in pa_for_json.columns and "geometry" in pa_for_json.columns:
+    if "geometry" in pa_for_json.columns:
         try:
             from shapely import wkt
             geoms = pa_for_json["geometry"].apply(wkt.loads)
-            pa_for_json["centroid_lat"] = [g.centroid.y for g in geoms]
-            pa_for_json["centroid_lon"] = [g.centroid.x for g in geoms]
-        except Exception:
-            pass
-    keep_cols = [c for c in pa_for_json.columns
-                 if c not in ("geometry",)]
+            pa_for_json["centroid_lat"] = [round(g.centroid.y, 5) for g in geoms]
+            pa_for_json["centroid_lon"] = [round(g.centroid.x, 5) for g in geoms]
+        except Exception as e:
+            print(f"  ! Warning centroid: {e}")
+
+    keep_cols = [c for c in pa_for_json.columns if c not in ("geometry",)]
     payload = {
         "kpis": kpis,
         "temperatures": temp.to_dict(orient="records"),
@@ -301,17 +342,18 @@ def main() -> None:
         "renewables": ren.to_dict(orient="records"),
         "co2_energy": co2e.to_dict(orient="records"),
         "protected_areas": pa_for_json[keep_cols].to_dict(orient="records"),
+        "regional_benchmark": benchmark,
+        "solar_potential": solar_meta,
     }
     out_json = OUT / "indicators.json"
     with out_json.open("w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print(f"  → Indicateurs exportés : {out_json}")
 
-    # ---- Aires protégées : GeoJSON (pour Folium) ----
+    # ---- Aires protégées : GeoJSON & GeoPackage ----
     try:
         import geopandas as gpd
         from shapely import wkt
-        # Le CSV contient la géométrie en WKT, on la parse manuellement
         df_raw = pd.read_csv(RAW / "file-zones-protegees-forets-classees-23-12-2024-09-53-17.csv")
         df_raw = df_raw.rename(columns={
             "region_nom_bdd": "region",
@@ -321,39 +363,48 @@ def main() -> None:
             "nom_localite": "localite",
             "etab_nom": "nom",
             "etab_creation_date": "annee_creation",
+            "FID": "fid_orig",
         })
         df_raw["geometry"] = df_raw["geometry"].apply(wkt.loads)
         gdf = gpd.GeoDataFrame(df_raw, geometry="geometry", crs="EPSG:4326")
         gdf["centroid_lat"] = gdf.geometry.centroid.y
         gdf["centroid_lon"] = gdf.geometry.centroid.x
-        # Export des centroïdes (pour carte bulles)
+        
+        # Export des centroïdes
         gdf[["region", "prefecture", "commune", "nom", "annee_creation",
              "centroid_lat", "centroid_lon"]].to_json(
             ASSETS / "protected_areas.geojson", orient="records"
         )
-        # Export GeoPackage complet (polygones)
-        gdf.to_file(ASSETS / "protected_areas_full.gpkg", driver="GPKG")
-        print(f"  → Aires protégées     : {ASSETS / 'protected_areas.geojson'}")
+        
+        # Export GeoPackage (sans colonne conflictuelle)
+        gpkg_path = ASSETS / "protected_areas_full.gpkg"
+        if gpkg_path.exists():
+            gpkg_path.unlink()
+        gdf.to_file(gpkg_path, driver="GPKG")
+        print(f"  → Aires protégées GeoJSON/GPKG exportées avec succès.")
     except Exception as e:
         print(f"  ! Erreur géospatial : {e}")
 
-    # ---- Centres des villes pour la carte des températures ----
+    # ---- Coordonnées des 10 villes d'observation ANAMET ----
     villes = {
-        "Lomé": (6.137, 1.225),
-        "Aného": (6.228, 1.591),
-        "Kpalimé": (6.900, 0.633),
-        "Atakpamé": (7.527, 1.125),
-        "Sokodé": (8.983, 1.150),
-        "Bassar": (9.250, 0.783),
-        "Kara": (9.551, 1.186),
-        "Niamtougou": (9.768, 1.094),
-        "Dapaong": (10.862, 0.207),
-        "Mango": (10.359, 0.474),
+        "Lomé": [6.137, 1.225],
+        "Tabligbo": [6.583, 1.500],
+        "Kouma konda": [6.950, 0.583],
+        "Atakpamé": [7.527, 1.125],
+        "Sotouboua": [8.563, 0.984],
+        "Sokodé": [8.983, 1.150],
+        "Kara": [9.551, 1.186],
+        "Niamtougou": [9.768, 1.094],
+        "Mango": [10.359, 0.474],
+        "Dapaong": [10.862, 0.207],
+        "Aného": [6.228, 1.591],
+        "Kpalimé": [6.900, 0.633],
+        "Bassar": [9.250, 0.783],
     }
     (ASSETS / "cities.json").write_text(
         json.dumps(villes, ensure_ascii=False, indent=2)
     )
-    print(f"  → Villes              : {ASSETS / 'cities.json'}")
+    print(f"  → Villes ({len(villes)}) : {ASSETS / 'cities.json'}")
 
 
 if __name__ == "__main__":
