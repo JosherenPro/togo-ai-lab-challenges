@@ -83,7 +83,7 @@
       </button>
     </div>
     <div class="rail-foot">
-      6 jeux du défi, 3 compléments<br>1960 – 2023<br>opendata.gouv.tg · WDI
+      6 jeux du défi, 4 compléments<br>1960 – 2023<br>opendata.gouv.tg · WDI
     </div>
   </aside>
 
@@ -165,7 +165,7 @@
             <p class="hero-say" id="say-hero"></p>
           </div>
           <div>
-            <div class="eyebrow" style="margin-bottom:8px;position:relative"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Le nombre de personnes qui vivent sans électricité chez elles, comptées une par une — pas un pourcentage.<b>Ce que montre la figure</b>La courbe baisse à peine en douze ans. Le taux d'accès progresse, mais la population augmente aussi : le nombre de personnes sans courant recule donc lentement.</span></button>Personnes non électrifiées, 2010 – 2022</div>
+            <div class="eyebrow" style="margin-bottom:8px;position:relative"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Le nombre de personnes qui vivent sans électricité chez elles : la population multipliée par la part non raccordée.<b>Ce que montre la figure</b>La courbe baisse lentement. Le taux d'accès progresse, mais la population augmente aussi : le nombre de personnes sans courant recule donc lentement.</span></button>Personnes non électrifiées, 2010 – 2022</div>
             <div class="chart" id="ch-hero" role="img" aria-label="Graphique : personnes sans électricité par année"></div>
           </div>
         </div>
@@ -197,7 +197,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Les forêts classées et zones protégées du pays, sur la carte administrative. Plus le rond est gros, plus le site est étendu ; plus la teinte est foncée, plus sa note de priorité est haute.<b>Ce que montre la figure</b>La surface protégée est très inégale : quelques grands sites en portent l'essentiel. Le bouton bascule entre la carte et le classement chiffré des dix premiers sites.<b>Source</b>geodata.gouv.tg · MULTIPOLYGON WGS84 → centroïde + aire projetée · indice de priorité détaillé sur l'axe 05 — enjeu, fragilité de statut, stress thermique</span></button>Carte de priorisation</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Les forêts classées et zones protégées du pays, sur la carte administrative. Plus le rond est gros, plus le site est étendu ; plus la teinte est foncée, plus sa note de priorité est haute.<b>Ce que montre la figure</b>La surface protégée est très inégale : quelques grands sites en portent l'essentiel. Le bouton bascule entre la carte et le classement chiffré des sites de plus d'un kilomètre carré.<b>Source</b>geodata.gouv.tg · MULTIPOLYGON WGS84 → centroïde + aire projetée · indice de priorité détaillé sur l'axe 05 — enjeu, fragilité de statut, stress thermique</span></button>Carte de priorisation</div>
               </div>
               <div class="panel-sel"><span id="sel-vue-ov"></span><button class="voir-plus" type="button" data-vers="carto" aria-label="Ouvrir la page Forêts protégées">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button></div>
             </div>
@@ -233,7 +233,7 @@
               <button class="voir-plus" type="button" data-vers="bio" aria-label="Ouvrir la page Biomasse & forêts">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button>
             </div>
             <div class="panel-body">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--sp-4)">
                 <div>
                   <div class="eyebrow" style="margin-bottom:6px">Forêt · km²</div>
                   <div class="chart" id="ch-forest-mini"></div>
@@ -833,7 +833,7 @@
         // scripts classiques à portée partagée : l'ordre compte, app.js en dernier
         for (const nom of ['socle', 'pages/apercu', 'pages/electricite', 'pages/biomasse', 'pages/carbone', 'pages/climat', 'pages/carto', 'pages/reco', 'app']) {
           const script = document.createElement('script');
-          script.src = `static/js/${nom}.js?v=fusion8`;
+          script.src = `static/js/${nom}.js?v=fusion9`;
           script.async = false;
           script.onerror = () => echec(new Error(nom + '.js'));
           document.body.appendChild(script);

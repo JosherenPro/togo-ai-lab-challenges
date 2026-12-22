@@ -25,9 +25,9 @@ def besoin_fraicheur(seuil_chaud: float = 35, base: float = 24) -> dict:
     `degres_jours` : somme de max(0, (Tmax+Tmin)/2 − base) × jours du mois, par an.
     """
     bas, haut = BORNES_SEUILS
-    for nom, v in (("seuil_chaud", seuil_chaud), ("base", base)):
+    for nom, v in (("Seuil de chaleur", seuil_chaud), ("Base", base)):
         if not bas <= v <= haut:
-            raise ValueError(f"{nom} = {v} : attendu entre {bas} et {haut} °C.")
+            raise ValueError(f"{nom} {v:g} °C : attendu entre {bas} et {haut} °C.")
 
     releves = ind.charger_temperatures().pivot_table(
         index=["station", "annee", "mois"], columns="mesure", values="valeur")

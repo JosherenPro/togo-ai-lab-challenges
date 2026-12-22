@@ -21,7 +21,8 @@ def _mise_a_jour_f3(depuis: int) -> dict:
     s = complements.recent(SURFACE)
     fin = max(s)
     return {"valeur": (s[depuis] - s[fin]) / (fin - depuis),
-            "annee": f"{depuis}-{fin}", "source": "X3"}
+            "annee": f"{depuis}-{fin}", "source": "X3",
+            "mesure": "négatif = forêt regagnée"}
 
 
 def calculer() -> dict[str, dict]:

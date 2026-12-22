@@ -110,9 +110,9 @@ function renderCarto() {
   const petits = sites.filter(z => z.km2 < 10).length;
   const gros = sites.filter(z => z.km2 >= 50);
   dire('say-taille', sites.length
-    ? `Nombre de sites selon leur taille. La plupart sont petits : <b>${petits} sur ${sites.length}</b>`
-      + ` font moins de 10 km². Les ${gros.length} plus grands couvrent à eux seuls`
-      + ` ${nf(gros.reduce((a, z) => a + z.km2, 0) / surfaceVue * 100, 0)} % de la surface.`
+    ? `Nombre de sites selon leur taille. Moins de 10 km² : <b>${petits} sur ${sites.length}</b>.`
+      + (gros.length ? ` Plus de 50 km² : ${gros.length}, soit`
+        + ` ${nf(gros.reduce((a, z) => a + z.km2, 0) / surfaceVue * 100, 0)} % de la surface affichée.` : '')
     : `Aucun site ne répond à ce filtre.`);
 }
 

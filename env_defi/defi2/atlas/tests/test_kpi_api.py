@@ -66,3 +66,18 @@ def test_sous_titres_suivent_le_filtre():
     vue = _sites()[_sites().region == "Kara"]
     assert "Kara en tête" in visuels.fig_regions(indicateurs.par_region(vue)).layout.title.text
     assert f"{len(vue)} sites affichés" in visuels.fig_tailles(indicateurs.par_taille(vue)).layout.title.text
+
+
+def test_filtre_mal_forme_retombe_sur_le_defaut():
+    for cle, params in (("ch-delta", {"mesure": "zz"}), ("ch-sect", {"gaz": "zz"}),
+                        ("ch-sect", {"unite": "zz"}), ("ch-elec", {"annee": "9e99"}),
+                        ("ch-forest", {"annee": "9e99"}), ("ch-fraicheur", {"seuil": 99}),
+                        ("ch-fraicheur", {"base": 99})):
+        assert client.get(f"/api/figure/{cle}", params=params).status_code == 200, (cle, params)
+
+
+def test_export_kpi_dit_ce_que_mesure_la_mise_a_jour():
+    import csv
+    lignes = {l["id"]: l for l in csv.DictReader(client.get("/api/export/kpi.csv").text.splitlines())}
+    assert "entreprises" in lignes["E8"]["mise_a_jour_mesure"]
+    assert "regagnée" in lignes["F3"]["mise_a_jour_mesure"]

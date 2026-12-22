@@ -100,8 +100,8 @@ function renderOverview() {
   carte('f1', nf(f1.valeur, 0), 'km²', '--crit',
     `${signe(K.F2.detail.perte_pct)} % · ${K.F2.annee}`);
   fiche('k-o-f1', ['F1'], repriseForet());
-  dire('say-mini', `À gauche, la surface de forêt : <b>${nf(-K.F2.valeur, 0)} km²</b> perdus depuis`
-    + ` ${K.F2.annee.split('-')[0]}. ${repriseForet()} À droite, la part du bois et des déchets dans`
+  dire('say-mini', `Forêt : <b>${nf(-K.F2.valeur, 0)} km²</b> perdus depuis`
+    + ` ${K.F2.annee.split('-')[0]}. ${repriseForet()} Biomasse : la part du bois et des déchets dans`
     + ` l'énergie consommée. Ces courbes ne prouvent pas que l'un cause l'autre.`);
 
   tracer('ch-gradient-ov', { h: 250 });

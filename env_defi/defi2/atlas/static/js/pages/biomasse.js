@@ -106,8 +106,9 @@ function renderBio() {
 
   const fo = DATA.forest, iAn = fo.y.indexOf(annee);
   const perdu = fo.v[0] - fo.v[iAn];
-  dire('say-foret', `En ${annee}, la forêt couvre <b>${nf(fo.v[iAn], 0)} km²</b>, soit`
-    + ` ${nf(perdu, 0)} km² (${nf(perdu / fo.v[0] * 100, 0)} %) de moins qu'en ${fo.y[0]}. ${repriseForet()}`
+  dire('say-foret', `En ${annee}, la forêt couvre <b>${nf(fo.v[iAn], 0)} km²</b>`
+    + (iAn ? `, soit ${nf(perdu, 0)} km² (${nf(perdu / fo.v[0] * 100, 0)} %) de moins qu'en ${fo.y[0]}` : '')
+    + `. ${repriseForet()}`
     + ` La courbe est reconstituée entre deux inventaires : elle ne mesure pas chaque année.`);
 
   tracer('ch-combustibles', { h: 280 });

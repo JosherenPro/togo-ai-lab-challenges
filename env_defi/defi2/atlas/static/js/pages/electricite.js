@@ -1,6 +1,7 @@
 /* Atlas · Page Électricité. */
 /* ---------- une année de référence pilote toute la page ---------- */
-const ANNEES_ELEC = DATA.elecNat.y.filter(
+// la première année n'a pas de point antérieur : aucun rythme n'y est mesurable
+const ANNEES_ELEC = DATA.elecNat.y.slice(1).filter(
   y => DATA.elecUrb.y.includes(y) && DATA.elecRur.y.includes(y) && DATA.pop.y.includes(y));
 
 function statsElec(annee) {
@@ -79,17 +80,20 @@ function renderElec() {
 
   // --- tableau : rythmes mesurés jusqu'à l'année choisie, cible inchangée
   const cible = K.E6.annee, horizon = cible - annee;
-  const rProj = Math.min(100, st.rur + rythR.valeur * horizon);
-  const rFacteur = rythR.valeur > 0 ? ((100 - st.rur) / horizon) / rythR.valeur : Infinity;
+  const projeter = (v, r) => Math.max(0, Math.min(100, v + r * horizon));
+  const rProj = projeter(st.rur, rythR.valeur);
   const m5 = K.E5.mise_a_jour;
-  dire('say-rythme', `Si le rythme ${rythR.depuis}-${annee} continue, seuls <b>${nf(rProj, 0)} %</b> des`
-    + ` ruraux auront l'électricité en ${cible}, au lieu de 100 %. Pour y arriver, il faudrait raccorder`
-    + ` <b>${isFinite(rFacteur) ? nf(rFacteur, 0) : '∞'} fois</b> plus vite. Le chiffre national combine`
+  dire('say-rythme', (rythR.valeur > 0
+      ? `Si le rythme ${rythR.depuis}-${annee} continue, seuls <b>${nf(rProj, 0)} %</b> des`
+        + ` ruraux auront l'électricité en ${cible}, au lieu de 100 %. Pour y arriver, il faudrait raccorder`
+        + ` <b>${nf((100 - st.rur) / horizon / rythR.valeur, 0)} fois</b> plus vite.`
+      : `De ${rythR.depuis} à ${annee}, l'accès rural <b>n'a pas progressé</b> : à ce rythme, les 100 %`
+        + ` visés en ${cible} ne seraient jamais atteints.`)
+    + ` Le chiffre national combine`
     + ` ville et campagne. C'est un calcul, pas une prévision. ${majTexte(m5.annee,
       `au rythme ${m5.depart}-${m5.fin} (${signe(m5.rythme)} points par an), il faudrait aller`
       + ` ${nf(m5.facteur, 1)} fois plus vite`)}.`);
   // le national projeté se recompose : ville et campagne prolongées séparément
-  const projeter = (v, r) => Math.max(0, Math.min(100, v + r * horizon));
   const part = K.E6.detail.part_urbaine / 100;
   const natProj = part * projeter(st.urb, rythmeElec(annee, 'urbain').valeur)
                 + (1 - part) * projeter(st.rur, rythR.valeur);
@@ -104,7 +108,7 @@ function renderElec() {
       const obs = ryth.valeur, req = (100 - v) / horizon;
       const fac = req / Math.max(obs, 0.01), proj = l === 'National' ? natProj : v + obs * horizon;
       const sev = fac > 5 ? ['sev-crit', 'Critique'] : fac > 2 ? ['sev-ser', 'Sérieux'] : ['sev-good', 'Atteignable'];
-      return `<tr title="Rythme requis ${nf(req, 2)} pt/an — soit ×${nf(fac, 1)} le rythme observé">
+      return `<tr title="Rythme requis ${nf(req, 2)} pt/an${obs > 0 ? ` — soit ×${nf(fac, 1)} le rythme observé` : ''}">
         <td class="strong">${l}</td><td class="n">${nf(v, 1)} %</td>
         <td class="n">${obs >= 0 ? '+' : '−'}${nf(Math.abs(obs), 2)}</td>
         <td class="n">${nf(Math.max(0, Math.min(proj, 100)), 1)} %</td>

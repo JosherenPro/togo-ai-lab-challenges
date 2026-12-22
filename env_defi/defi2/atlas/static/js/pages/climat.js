@@ -120,8 +120,8 @@ function renderClimat() {
   dire('say-heat', `Chaque case est la température d'une station sur un an ; la couleur la compare`
     + ` à la moyenne des stations cette année-là.`
     + (mesure === 'max'
-        ? ` Tous les ans, ${chaud.station} a les après-midis les plus chauds et ${frais.station} les plus doux.`
-        : ` Tous les ans, ${chaud.station} a les nuits les plus douces et ${frais.station} les plus fraîches.`));
+        ? ` En moyenne, ${chaud.station} a les après-midis les plus chauds et ${frais.station} les plus doux.`
+        : ` En moyenne, ${chaud.station} a les nuits les plus douces et ${frais.station} les plus fraîches.`));
 
   // --- la matrice : la case écrit la température, la couleur porte l'écart à
   //     la moyenne des stations de l'année
@@ -223,9 +223,11 @@ async function renderFraicheur() {
   }
   const par = Object.entries(corps).sort((a, b) => b[1].degres_jours - a[1].degres_jours);
   dire('say-ch-fraicheur', `Plus la barre est longue, plus il faut rafraîchir les bâtiments (degrés-jours :`
-    + ` les degrés au-dessus de la base, additionnés jour après jour). Le plus fort besoin est à`
-    + ` <b>${par[0][0]}</b> : ${nf(par[0][1].degres_jours, 0)} degrés-jours par an, avec`
-    + ` ${nf(par[0][1].mois, 1)} mois par an où la maximale atteint ${nf(+q.seuil, 1)} °C.`);
+    + ` les degrés au-dessus de la base, additionnés jour après jour). `
+    + (par[0][1].degres_jours > 0
+      ? `Le plus fort besoin est à <b>${par[0][0]}</b> : ${nf(par[0][1].degres_jours, 0)} degrés-jours par an,`
+        + ` avec ${nf(par[0][1].mois, 1)} mois par an où la maximale atteint ${nf(+q.seuil, 1)} °C.`
+      : `Aucune station ne dépasse cette base.`));
   tracer('ch-fraicheur', { ...q, h: 340 });
 }
 

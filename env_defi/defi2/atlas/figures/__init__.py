@@ -192,7 +192,10 @@ REGISTRE = {
 
 
 #: un horizon ou une hauteur démesurés bloqueraient le serveur
-BORNES = {"horizon": (2025, 2050), "h": (60, 1200)}
+BORNES = {"horizon": (2025, 2050), "h": (60, 1200), "annee": (0, 2100),
+          "seuil": kpi_climat.BORNES_SEUILS, "base": kpi_climat.BORNES_SEUILS}
+#: filtres à choix fermé : toute autre valeur est ignorée, le défaut s'applique
+CHOIX = {"mesure": ("max", "min"), "gaz": car_ind.GAZ, "unite": car_ind.UNITES}
 
 
 class Params(dict):
@@ -215,7 +218,8 @@ class Params(dict):
             v = float(self.get(cle, defaut))
         except (TypeError, ValueError):
             return defaut
-        return v if math.isfinite(v) else defaut
+        bas, haut = BORNES.get(cle, (v, v))
+        return min(haut, max(bas, v)) if math.isfinite(v) else defaut
 
     def get_bool(self, cle: str, defaut: bool = False) -> bool:
         valeur = self.get(cle)
@@ -228,7 +232,8 @@ def construire(cle: str, params: dict | None = None) -> go.Figure:
     """La figure d'un conteneur, pour l'état de filtres donné."""
     if cle not in REGISTRE:
         raise KeyError(cle)
-    return depouiller(REGISTRE[cle](Params(params or {})))
+    valides = {k: v for k, v in (params or {}).items() if k not in CHOIX or v in CHOIX[k]}
+    return depouiller(REGISTRE[cle](Params(valides)))
 
 
 def cles() -> list[str]:

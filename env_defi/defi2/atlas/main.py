@@ -80,7 +80,8 @@ def _kpi_tableau() -> pd.DataFrame:
         lignes.append({"id": cle, "nom": f["nom"], "valeur": f["valeur"], "unite": f["unite"],
                        "annee": f["annee"], "sources": " ".join(f["sources"]),
                        "mise_a_jour_valeur": maj.get("valeur"),
-                       "mise_a_jour_annee": maj.get("annee"), "limite": f["limite"]})
+                       "mise_a_jour_annee": maj.get("annee"),
+                       "mise_a_jour_mesure": maj.get("mesure"), "limite": f["limite"]})
     return pd.DataFrame(lignes)
 
 
