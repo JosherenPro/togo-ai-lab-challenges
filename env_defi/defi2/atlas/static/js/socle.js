@@ -142,7 +142,7 @@ const S = {
   elec: { from: 1998, to: 2022, annee: 2022 },
   bio: { ind: 'biomass', annee: 2021 },
   carbone: { gaz: 'Total', unite: 'Gg' },
-  climat: { station: 'Lomé', mesure: 'max', croise: 'ce' },
+  climat: { station: 'Lomé', mesure: 'max' },
   carto: { region: 'Toutes', min: 0, undoc: false, page: 0, stations: true },
   reco: { horizon: 2030 }
 };
@@ -253,11 +253,11 @@ function repriseForet() {
 Object.entries({
   'ch-hero': ['E3'], 'ch-traj': ['E1'], 'ch-forest-mini': ['F4'], 'ch-map-ov': ['Z7'],
   'ch-gaz-ov': ['G1'], 'ch-gap': ['E2'], 'ch-elec': ['E1'], 'tbl-rythme': ['E5', 'E6'],
-  'ch-coupures': ['E8'], 'ch-voisins': ['E9'], 'ch-rythme': ['E5'], 'ch-bio': ['C5'],
+  'ch-coupures': ['E8'], 'ch-voisins': ['E9'], 'ch-bio': ['C5'],
   'ch-forest': ['F3'], 'ch-forestloss': ['F3'], 'ch-combustibles': ['C3'], 'ch-sect': ['G1'],
-  'ch-co2': ['G3'], 'ch-voisins-co2': ['G5'], 'ch-inventaires': ['G6'], 'ch-heat': ['T3'],
+  'ch-co2': ['G3'], 'ch-voisins-co2': ['G5'], 'ch-heat': ['T3'],
   'ch-gradient': ['T2'], 'ch-solaire': ['T6'], 'ch-fraicheur': ['T5'], 'ch-region': ['Z2'],
-  'tbl-top10': ['Z7'], 'ch-chrono': ['Z5'], 'sim-res': ['E5'], 'ch-reco': ['E6']
+  'tbl-top10': ['Z7'], 'sim-res': ['E5'], 'ch-reco': ['E6']
 }).forEach(([hote, ids]) => {
   const b = $(hote).closest('.panel, .hero').querySelector('.aide-bulle');
   if (b) b.insertAdjacentHTML('beforeend', bulle(ids));

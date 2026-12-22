@@ -115,10 +115,8 @@ function renderElec() {
     + ` ${nf(dern(e8.entreprises_touchees), 1)} % des entreprises touchées.`
     + ` ${majTexte(m8.annee, nf(m8.valeur, 1) + ' % des entreprises touchées')}.`);
   tracer('ch-voisins', { h: 280 });
-  tracer('ch-rythme', { h: 280 });
-  const f5 = K.E5.detail.sensibilite.map(r => r.facteur).filter(Boolean);
-  dire('say-ch-rythme', `Selon l'année de départ, le facteur va de <b>×${nf(Math.min(...f5), 0)}</b>`
-    + ` à <b>×${nf(Math.max(...f5), 0)}</b> : c'est un ordre de grandeur, pas une mesure.`);
+  tracer('ch-solaire', { h: 300 });
+  dire('say-ch-solaire', `${K.T6.detail.station} : <b>${nf(K.T6.valeur, 2)} ${K.T6.unite}</b> (${K.T6.annee}).`);
   const pays = K.E9.detail.pays;
   dire('say-ch-voisins', `En ${K.E9.annee}, le Togo est au rang <b>${pays.findIndex(p => p.iso3 === 'TGO') + 1}</b>`
     + ` sur ${pays.length} pays comparés.`);

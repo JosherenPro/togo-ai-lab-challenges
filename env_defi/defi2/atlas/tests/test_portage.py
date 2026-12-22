@@ -21,7 +21,7 @@ client = TestClient(app)
 
 
 def test_nombre_de_figures():
-    assert len(figures.REGISTRE) == 31      # 20 reprises du projet B + 11 de la fusion
+    assert len(figures.REGISTRE) == 27
 
 
 @pytest.mark.parametrize("theme", ["", "dark"])

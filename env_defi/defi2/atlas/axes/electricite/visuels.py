@@ -379,36 +379,6 @@ def fig_voisins(detail: dict, hauteur: int = 420) -> go.Figure:
     return fig
 
 
-def fig_sensibilite_rythme(detail: dict, mise_a_jour: dict | None = None,
-                           hauteur: int = 420) -> go.Figure:
-    """E5 : le facteur d'accélération rural selon l'année de départ.
-
-    Un rythme nul ou négatif n'a pas de facteur : barre vide et mention écrite.
-    """
-    lignes = [(f"depuis<br>{r['depart']}", r, SEQ) for r in detail["sensibilite"]]
-    if mise_a_jour:
-        lignes.append((f"à jour<br>{mise_a_jour['depart']}-{mise_a_jour['fin']}",
-                       mise_a_jour, S2))
-    fig = go.Figure(go.Bar(
-        x=[nom for nom, _, _ in lignes],
-        y=[r["facteur"] or 0 for _, r, _ in lignes],
-        marker=dict(color=[c for _, _, c in lignes]),
-        text=[f"×{fr(r['facteur'])}" if r["facteur"] else "recul ou stagnation"
-              for _, r, _ in lignes],
-        textposition="outside", textfont=dict(family=F_MONO, size=11, color=INK),
-        cliponaxis=False, customdata=[[r["rythme"], r["requis"]] for _, r, _ in lignes],
-        hovertemplate="%{x}<br>Observé : %{customdata[0]:.2f} pt/an<br>"
-                      "Requis : %{customdata[1]:.1f} pt/an<extra></extra>",
-        showlegend=False))
-    fig.update_layout(height=hauteur, bargap=0.42, barcornerradius=4,
-                      margin=dict(r=24, b=48), yaxis=dict(rangemode="tozero", tickprefix="×"))
-    titre(fig, "L'effort à fournir dépend de l'année de départ",
-          "Accélération rurale nécessaire pour l'accès universel en 2030.")
-    source(fig, "Calcul sur WDI · EG.ELC.ACCS.RU.ZS"
-                + (" · mise à jour : API Banque mondiale" if mise_a_jour else ""))
-    return fig
-
-
 # =============================================================================
 # 6. Rendu des indicateurs-clés et du tableau de rythme
 # =============================================================================

@@ -155,15 +155,9 @@ def test_c7():
 
 @pytest.mark.parametrize("figure, cle", [
     (vis_elec.fig_coupures, "E8"), (vis_elec.fig_voisins, "E9"),
-    (vis_elec.fig_sensibilite_rythme, "E5"), (vis_bio.fig_combustibles, "C3"),
+    (vis_bio.fig_combustibles, "C3"),
     (vis_bio.fig_cuisson_milieu, "C2")])
 def test_figure(figure, cle):
     fig = figure(K[cle]["detail"], hauteur=300)
     assert fig.data and fig.layout.height == 300 and fig.layout.title.text
     assert fig.layout.annotations
-
-
-def test_figure_sensibilite_mise_a_jour_et_facteur_absent():
-    detail = {"sensibilite": [{"depart": 2019, "rythme": 0, "requis": 9, "facteur": None}]}
-    fig = vis_elec.fig_sensibilite_rythme(detail, K["E5"]["mise_a_jour"])
-    assert len(fig.data[0].x) == 2 and fig.data[0].text[0] == "recul ou stagnation"

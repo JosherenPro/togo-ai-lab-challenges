@@ -64,7 +64,5 @@ function renderCarbone() {
 
   tracer('ch-voisins-co2', { h: 280 });
   dire('say-ch-voisins-co2', `${K.G5.annee} : <b>${nf(K.G5.valeur, 2)} t</b> de CO₂ par habitant au Togo.`);
-  tracer('ch-inventaires', { h: 280 });
-  dire('say-ch-inventaires', `${K.G6.annee} : <b>${nf(K.G6.valeur, 1)} Mt</b> d'écart entre les deux estimations.`);
 }
 

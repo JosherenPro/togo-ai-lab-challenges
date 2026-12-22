@@ -365,23 +365,6 @@ def fig_tailles(tailles: pd.DataFrame, hauteur: int = 380) -> go.Figure:
     return source(fig, "Même source · classes de superficie recalculée")
 
 
-def fig_chronologie(sites: pd.DataFrame, hauteur: int) -> go.Figure:
-    """Nombre de sites par période de classement, les non datés en gris."""
-    periodes = ind.par_periode(sites)
-    fig = go.Figure(go.Bar(
-        x=[p.replace(" ", "<br>") for p in periodes], y=list(periodes.values()),
-        marker_color=[design.S1] * (len(periodes) - 1) + [design.INK_3],
-        text=list(periodes.values()), textposition="outside", cliponaxis=False,
-        hovertemplate="<b>%{x}</b><br>%{y} sites<extra></extra>",
-    ))
-    fig.update_yaxes(title_text="sites", rangemode="tozero")
-    fig.update_xaxes(title_text="date de classement")
-    fig.update_layout(height=hauteur, bargap=0.5)
-    titre(fig, "Chronologie des classements",
-          f"{periodes['inconnue']} sites sur {len(sites)} sans date connue")
-    return source(fig, "geodata.gouv.tg · colonne etab_creation_date")
-
-
 # =============================================================================
 # 5. Tableau de priorisation
 # =============================================================================

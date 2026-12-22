@@ -120,9 +120,3 @@ def test_couleur_independante_du_filtre():
     for vue in (sites[sites.region == "Savanes"], sites[sites.superficie_km2 < 1]):
         filtre = _couleurs(vis.fig_carte(vue))
         assert filtre and all(tout[nom] == c for nom, c in filtre.items())
-
-
-def test_fig_chronologie():
-    fig = vis.fig_chronologie(ind.table_sites(), 300)
-    assert list(fig.data[0].y) == [29, 1, 7, 16]
-    assert fig.layout.height == 300 and fig.layout.title.text

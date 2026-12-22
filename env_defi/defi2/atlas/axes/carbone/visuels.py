@@ -256,22 +256,6 @@ def fig_voisins_co2(pays: list[dict], annee: int, hauteur: int = 420) -> go.Figu
     return fig
 
 
-def fig_ecart_inventaires(detail: dict, annee: int, hauteur: int = 340) -> go.Figure:
-    """`detail` : celui du KPI G6."""
-    fig = _barres(
-        ["Inventaire national", "Banque mondiale,<br>usage des terres compris",
-         "Banque mondiale,<br>hors usage des terres"],
-        [detail["inventaire_mt"], detail["banque_mondiale_avec_terres_mt"],
-         detail["banque_mondiale_hors_terres_mt"]],
-        [TEINTE_PREMIER, TEINTE_AUTRES, TEINTE_AUTRES], 1, "Mt", hauteur)
-    design.titre(fig, f"Deux inventaires pour la même année · {annee}",
-                 f"Usage des terres : {fr(detail['inventaire_afat_mt'], 1)} Mt (AFAT, inventaire) "
-                 f"contre {fr(detail['banque_mondiale_co2_terres_mt'], 1)} Mt de CO₂ net "
-                 "(Banque mondiale).")
-    design.source(fig, "Inventaire GES national · Banque mondiale EN.GHG.ALL(.LU).MT.CE.AR5")
-    return fig
-
-
 # =============================================================================
 # 6. Utilitaire
 # =============================================================================

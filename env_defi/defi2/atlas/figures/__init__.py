@@ -29,7 +29,7 @@ import kpi
 from kpi import climat as kpi_climat
 
 from .finitions import depouiller, en_sombre
-from .graphiques import (_fig_vide, fig_biomasse_mini, fig_croisement, fig_evolution_mensuelle,
+from .graphiques import (_fig_vide, fig_biomasse_mini, fig_evolution_mensuelle,
                          fig_foret_mini, fig_non_electrifies, fig_trajectoire, marquer_annee,
                          surligner_barre)
 from .tables import (_biomasse, _carbone, _contours, _electricite, _sites, _temperatures,
@@ -91,14 +91,6 @@ def _regions(p):
     return geo_vis.fig_regions(geo_ind.par_region(vue), hauteur=p.get_int("h", 300))
 
 
-def _chronologie(p):
-    vue = sites_filtres(p.get("region", "Toutes"), p.get_float("min", 0.0),
-                        p.get_bool("undoc"))
-    if vue.empty:
-        return _fig_vide("Aucun site ne répond à ce filtre.", p.get_int("h", 300))
-    return geo_vis.fig_chronologie(vue, hauteur=p.get_int("h", 300))
-
-
 def _fraicheur(p):
     base = p.get_float("base", 24)
     return cli_vis.fig_besoin_fraicheur(
@@ -158,27 +150,18 @@ REGISTRE = {
     "ch-delta": lambda p: fig_evolution_mensuelle(p.get("station", "Lomé"),
                                                   p.get("mesure", "max"),
                                                   p.get_int("h", 170)),
-    "ch-croise": lambda p: fig_croisement(p.get("croise", "ce"), p.get("mesure", "max"),
-                                          p.get_int("h", 250)),
-
     # --- 05 cartographie
     "ch-map": _carte,
     "ch-region": _regions,
     "ch-taille": _tailles,
 
-    "ch-chrono": _chronologie,
-
     # --- KPI de la fusion : les données viennent de `kpi/`
     "ch-coupures": lambda p: ele_vis.fig_coupures(_detail("E8"), hauteur=p.get_int("h", 300)),
     "ch-voisins": lambda p: ele_vis.fig_voisins(_detail("E9"), hauteur=p.get_int("h", 300)),
-    "ch-rythme": lambda p: ele_vis.fig_sensibilite_rythme(
-        _detail("E5"), kpi.construire()["E5"]["mise_a_jour"], hauteur=p.get_int("h", 300)),
     "ch-combustibles": lambda p: bio_vis.fig_combustibles(_detail("C3"), hauteur=p.get_int("h", 300)),
     "ch-cuisson-milieu": lambda p: bio_vis.fig_cuisson_milieu(_detail("C2"), hauteur=p.get_int("h", 300)),
     "ch-voisins-co2": lambda p: car_vis.fig_voisins_co2(
         _detail("G5")["pays"], kpi.construire()["G5"]["annee"], hauteur=p.get_int("h", 300)),
-    "ch-inventaires": lambda p: car_vis.fig_ecart_inventaires(
-        _detail("G6"), kpi.construire()["G6"]["annee"], hauteur=p.get_int("h", 260)),
     "ch-gradient": lambda p: cli_vis.fig_gradient(_detail("T2"), hauteur=p.get_int("h", 340)),
     "ch-fraicheur": _fraicheur,
     "ch-solaire": lambda p: cli_vis.fig_solaire(_detail("T6")["stations"], hauteur=p.get_int("h", 340)),

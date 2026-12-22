@@ -138,7 +138,6 @@ def test_t6(k):
 def test_figures(k):
     figures = [
         vis_co2.fig_voisins_co2(k["G5"]["detail"]["pays"], k["G5"]["annee"], hauteur=400),
-        vis_co2.fig_ecart_inventaires(k["G6"]["detail"], k["G6"]["annee"], hauteur=320),
         vis_climat.fig_gradient(k["T2"]["detail"], hauteur=420),
         vis_climat.fig_besoin_fraicheur(k["T5"]["detail"]["stations"], hauteur=420),
         vis_climat.fig_solaire(k["T6"]["detail"]["stations"], hauteur=420),

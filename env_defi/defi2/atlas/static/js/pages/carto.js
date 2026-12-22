@@ -47,7 +47,6 @@ function renderCarto() {
   $('m-km2').innerHTML = '<span class="dot" style="background:var(--warn)"></span>calculée depuis les polygones';
   fiche('k-km2', ['Z2']); fiche('k-undoc', ['Z5']);
   tracer('ch-map', { ...FILTRES_CARTO(), h: 560 });
-  tracer('ch-chrono', { ...FILTRES_CARTO(), h: 260 });
   const surfaceVue = sites.reduce((a, z) => a + z.km2, 0);
   const parRegion = {};
   sites.forEach(z => { parRegion[z.reg] = (parRegion[z.reg] || 0) + z.km2; });

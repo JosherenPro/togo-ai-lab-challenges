@@ -45,25 +45,6 @@ function stationProche(lon, lat) {
            tmax: serie.reduce((a, b) => a + b, 0) / serie.length };
 }
 
-/* Les trois axes ne se rencontrent qu'à l'échelle nationale et annuelle :
-   c'est la seule clé commune entre dix stations, un inventaire national et un
-   taux d'accès. La fenêtre commune est celle des relevés, 2013 – 2019. */
-
-function serieCroise(mesure) {
-  const T = DATA.temps, annees = T.years.map(Number);
-  const val = (serie, an) => { const i = serie.y.indexOf(an); return i < 0 ? null : serie.v[i]; };
-  return annees.map((an, j) => {
-    const temp = T.cities.reduce((a, v) => a + T[mesure][v][j], 0) / T.cities.length;
-    const ghg = val(DATA.ghg, an), pop = val(DATA.pop, an), acc = val(DATA.elecNat, an);
-    const cuis = val(DATA.cook, an);
-    return { an, climat: temp,
-             carbone: ghg == null || pop == null ? null : ghg * 1e6 / pop,
-             elec: acc,
-             biomasse: cuis == null ? null : 100 - cuis };
-  }).filter(p => p.climat != null && p.carbone != null && p.elec != null
-                 && p.biomasse != null);
-}
-
 function statsClimat(mesure) {
   const T = DATA.temps, villes = T.cities, annees = T.years.map(Number);
   const valeurs = villes.map(v => T[mesure][v]);
@@ -218,13 +199,9 @@ function renderClimat() {
   // des catégories. Elles n'entrent ni en légende ni en étiquette.
   tracer('ch-delta', { station: S.climat.station, mesure: S.climat.mesure, h: 170 });
 
-  renderCroise(mesure);
-
   fiche('k-ecart', ['T3']); fiche('k-extreme', ['T2']); fiche('k-hausse', ['T3']); fiche('k-nb', ['T3']);
   tracer('ch-gradient', { h: 300 });
   dire('say-ch-gradient', `Écart moyen de maximale entre Dapaong et Lomé : ${signe(K.T2.valeur)} °C (${K.T2.annee}).`);
-  tracer('ch-solaire', { h: 300 });
-  dire('say-ch-solaire', `${K.T6.detail.station} : <b>${nf(K.T6.valeur, 2)} ${K.T6.unite}</b> (${K.T6.annee}).`);
   $('in-seuil').onchange = $('in-base').onchange = renderFraicheur;
   renderFraicheur();
 }
@@ -245,30 +222,6 @@ async function renderFraicheur() {
   const par = Object.entries(corps).sort((a, b) => b[1].degres_jours - a[1].degres_jours);
   dire('say-ch-fraicheur', `Besoin le plus fort à <b>${par[0][0]}</b> : ${nf(par[0][1].degres_jours, 0)} degrés-jours par an.`);
   tracer('ch-fraicheur', { ...q, h: 340 });
-}
-
-/* ---------- croisement des trois axes ---------- */
-function renderCroise(mesure) {
-  const pts = serieCroise(mesure);
-  tracer('ch-croise', { mesure: S.climat.mesure, h: 250 });
-
-  // --- le commentaire résume les quatre grandeurs à la fois : la figure les
-  //     montre ensemble, la phrase doit les lire ensemble
-  const debut = pts[0], fin = pts[pts.length - 1];
-  const ecart = cle => (fin[cle] / debut[cle] - 1) * 100;
-  const amplitudeClimat = Math.abs(
-    (Math.max(...pts.map(p => p.climat)) - Math.min(...pts.map(p => p.climat)))
-    / debut.climat * 100);
-
-  dire('say-croise',
-    `De ${debut.an} à ${fin.an}, l'accès à l'électricité gagne`
-    + ` <b>${nf(Math.abs(ecart('elec')), 0)} %</b> de son niveau de départ,`
-    + ` la part sans cuisson propre en perd ${nf(Math.abs(ecart('biomasse')), 0)} %`
-    + ` et les émissions par habitant ${ecart('carbone') >= 0 ? 'en gagnent' : 'en perdent'}`
-    + ` ${nf(Math.abs(ecart('carbone')), 0)} %.`
-    + ` La température, elle, ne s'écarte jamais de plus de`
-    + ` <b>${nf(amplitudeClimat, 1)} %</b> : son aire reste un fil quand les autres enflent.`
-    + ` Sept ans suffisent à voir bouger une politique, pas un climat.`);
 }
 
 //: courbe d'évolution en SVG, cadrée sur sa propre amplitude : on y lit une
