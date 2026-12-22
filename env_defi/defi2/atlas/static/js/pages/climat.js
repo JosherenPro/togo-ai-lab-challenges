@@ -117,11 +117,11 @@ function renderClimat() {
   pose('nb', 'Stations en hausse', hausse, `/ ${st.lignes.length}`, '--warn',
        `${st.lignes.length - hausse} en baisse apparente`);
 
-  dire('say-heat', `Chaque année, les deux stations extrêmes sont les mêmes :`
+  dire('say-heat', `Chaque case est la température d'une station sur un an ; la couleur la compare`
+    + ` à la moyenne des stations cette année-là.`
     + (mesure === 'max'
-        ? ` ${chaud.station} garde les après-midis les plus chauds, ${frais.station} les plus doux.`
-        : ` ${chaud.station} garde les nuits les plus douces, ${frais.station} les plus fraîches.`)
-    + ` Latitude et altitude peuvent l'expliquer.`);
+        ? ` Tous les ans, ${chaud.station} a les après-midis les plus chauds et ${frais.station} les plus doux.`
+        : ` Tous les ans, ${chaud.station} a les nuits les plus douces et ${frais.station} les plus fraîches.`));
 
   // --- la matrice : la case écrit la température, la couleur porte l'écart à
   //     la moyenne des stations de l'année
@@ -189,8 +189,8 @@ function renderClimat() {
   const iAmp = amplitude.indexOf(Math.max(...amplitude));
   const moisNom = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
                    'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-  dire('say-mois', `À ${station}, l'écart du jour à la nuit culmine à <b>${nf(amplitude[iAmp], 1)} °C</b>`
-    + ` en ${moisNom[iAmp]} : c'est lui, autant que la chaleur, qui décide du confort réel.`);
+  dire('say-mois', `Une année type à ${station} : les après-midis en haut, les nuits en bas. L'écart`
+    + ` entre les deux est le plus grand en ${moisNom[iAmp]} (<b>${nf(amplitude[iAmp], 1)} °C</b>).`);
   tracer('ch-month', { station: S.climat.station, h: 200 });
 
   // --- évolution au fil des années, au pas mensuel : la donnée telle qu'elle a
@@ -201,7 +201,9 @@ function renderClimat() {
 
   fiche('k-ecart', ['T3']); fiche('k-extreme', ['T2']); fiche('k-hausse', ['T3']); fiche('k-nb', ['T3']);
   tracer('ch-gradient', { h: 300 });
-  dire('say-ch-gradient', `Écart moyen de maximale entre Dapaong et Lomé : ${signe(K.T2.valeur)} °C (${K.T2.annee}).`);
+  dire('say-ch-gradient', `Chaque point est une station, du sud (à gauche) au nord (à droite). Il fait`
+    + ` plus chaud au nord : à Dapaong, la température maximale dépasse celle de Lomé de`
+    + ` <b>${nf(K.T2.valeur, 1)} °C</b> en moyenne (${K.T2.annee}).`);
   $('in-seuil').onchange = $('in-base').onchange = renderFraicheur;
   renderFraicheur();
 }
@@ -220,7 +222,10 @@ async function renderFraicheur() {
     return;
   }
   const par = Object.entries(corps).sort((a, b) => b[1].degres_jours - a[1].degres_jours);
-  dire('say-ch-fraicheur', `Besoin le plus fort à <b>${par[0][0]}</b> : ${nf(par[0][1].degres_jours, 0)} degrés-jours par an.`);
+  dire('say-ch-fraicheur', `Plus la barre est longue, plus il faut rafraîchir les bâtiments (degrés-jours :`
+    + ` les degrés au-dessus de la base, additionnés jour après jour). Le plus fort besoin est à`
+    + ` <b>${par[0][0]}</b> : ${nf(par[0][1].degres_jours, 0)} degrés-jours par an, avec`
+    + ` ${nf(par[0][1].mois, 1)} mois par an où la maximale atteint ${nf(+q.seuil, 1)} °C.`);
   tracer('ch-fraicheur', { ...q, h: 340 });
 }
 

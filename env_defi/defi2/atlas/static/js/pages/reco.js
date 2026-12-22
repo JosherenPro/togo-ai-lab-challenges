@@ -147,9 +147,9 @@ async function renderReco() {
     </div>`).join('');
 
   tracer('ch-reco', { horizon: H, h: 268 });
-  dire('say-traj', `En prolongeant le rythme des trois dernières années, le pays arriverait à`
-    + ` <b>${nf(proj.national, 1)} %</b> en ${H} et la campagne à <b>${nf(proj.rural, 1)} %</b>.`
-    + ` C'est un calcul, pas une prévision.`);
+  dire('say-traj', `Les courbes prolongent le rythme des trois dernières années (la zone grisée est la`
+    + ` projection). En ${H}, le pays arriverait à <b>${nf(proj.national, 1)} %</b> d'accès et la campagne`
+    + ` à <b>${nf(proj.rural, 1)} %</b>. C'est un calcul, pas une prévision.`);
 }
 
 /* ============================================================

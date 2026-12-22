@@ -247,7 +247,7 @@ function fiche(idValeur, ids, maj = '') {
 /* Forêt : à dire à côté du recul (F3). */
 function repriseForet() {
   const m = K.F1.mise_a_jour, s = m.serie, creux = s.y[s.v.indexOf(Math.min(...s.v))];
-  return `Série à jour : la forêt remonte depuis ${creux}, ${nf(m.valeur, 0)} km² en ${m.annee}.`;
+  return `Des chiffres plus récents montrent une remontée depuis ${creux} : ${nf(m.valeur, 0)} km² en ${m.annee}.`;
 }
 /* Les limites des KPI rejoignent la bulle « ? » de la figure qui les montre. */
 Object.entries({

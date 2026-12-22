@@ -53,11 +53,13 @@ function renderCarto() {
   const tete = Object.entries(parRegion).sort((a, b) => b[1] - a[1])[0];
   const plusGrand = sites.length ? [...sites].sort((a, b) => b.km2 - a.km2)[0] : null;
   dire('say-map', !sites.length ? `Aucun site ne répond à ce filtre.`
-    : S.carto.region === 'Toutes'
-      ? `<b>${sites.length} sites</b> pour ${nf(surfaceVue, 0)} km².`
-        + ` La région ${tete[0]} en porte ${nf(tete[1] / surfaceVue * 100, 0)} %.`
-      : `${S.carto.region} : <b>${sites.length} site${sites.length > 1 ? 's' : ''}</b> pour`
-        + ` ${nf(surfaceVue, 0)} km², le plus étendu étant ${plusGrand.nom} avec ${nf(plusGrand.km2, 1)} km².`);
+    : `Chaque rond est un site protégé : plus il est gros, plus le site est grand ; plus il est foncé,`
+      + ` plus il est prioritaire. `
+      + (S.carto.region === 'Toutes'
+        ? `<b>${sites.length} sites</b> pour ${nf(surfaceVue, 0)} km², dont`
+          + ` ${nf(tete[1] / surfaceVue * 100, 0)} % dans la région ${tete[0]}.`
+        : `${S.carto.region} : <b>${sites.length} site${sites.length > 1 ? 's' : ''}</b> pour`
+          + ` ${nf(surfaceVue, 0)} km², le plus étendu étant ${plusGrand.nom} avec ${nf(plusGrand.km2, 1)} km².`));
 
   const classes = [...sites].filter(z => z.km2 >= 1).sort((a, b) => b.score - a.score);
   const top = classes.slice(0, 10);
@@ -86,8 +88,8 @@ function renderCarto() {
   const surfacePays = DATA.zones.reduce((a, z) => a + z.km2, 0);
   dire('say-reg', !tete ? `Aucune surface à répartir avec ce filtre.`
     : Object.keys(parRegion).length > 1
-      ? `<b>${tete[0]}</b> concentre ${nf(tete[1], 0)} km² sur ${nf(surfaceVue, 0)},`
-        + ` soit ${nf(tete[1] / surfaceVue * 100, 0)} % de la surface protégée affichée.`
+      ? `Surface protégée additionnée par région. <b>${tete[0]}</b> arrive en tête :`
+        + ` ${nf(tete[1], 0)} km² sur ${nf(surfaceVue, 0)}, soit ${nf(tete[1] / surfaceVue * 100, 0)} %.`
       : (sites.length > 1
           ? `Les ${sites.length} sites affichés totalisent`
           : `Le site affiché totalise`)
@@ -100,16 +102,17 @@ function renderCarto() {
     ? `Aucun site de plus d'un kilomètre carré ne répond à ce filtre.`
     : top.length === 1
       ? `Un seul site dépasse le kilomètre carré ici : ${top[0].nom}, ${nf(cumul, 0)} km².`
-      : `Les ${top.length} premiers cumulent <b>${nf(cumul, 0)} km²</b>,`
-        + ` soit ${nf(cumul / surfaceVue * 100, 0)} % de la surface protégée affichée :`
-        + ` traiter cette poignée de sites, c'est traiter l'essentiel.`);
+      : `Du plus urgent au moins urgent. La note tient compte de la taille, du statut administratif`
+        + ` (date de classement ou contour manquants) et de la chaleur locale. Les ${top.length}`
+        + ` premiers couvrent <b>${nf(cumul, 0)} km²</b>, soit ${nf(cumul / surfaceVue * 100, 0)} %`
+        + ` de la surface affichée.`);
 
   const petits = sites.filter(z => z.km2 < 10).length;
   const gros = sites.filter(z => z.km2 >= 50);
   dire('say-taille', sites.length
-    ? `<b>${petits} sites sur ${sites.length}</b> font moins de 10 km², et les ${gros.length} plus grands`
-      + ` portent ${nf(gros.reduce((a, z) => a + z.km2, 0) / surfaceVue * 100, 0)} % de la surface :`
-      + ` le patrimoine protégé est fait de bosquets, avec quelques massifs.`
+    ? `Nombre de sites selon leur taille. La plupart sont petits : <b>${petits} sur ${sites.length}</b>`
+      + ` font moins de 10 km². Les ${gros.length} plus grands couvrent à eux seuls`
+      + ` ${nf(gros.reduce((a, z) => a + z.km2, 0) / surfaceVue * 100, 0)} % de la surface.`
     : `Aucun site ne répond à ce filtre.`);
 }
 

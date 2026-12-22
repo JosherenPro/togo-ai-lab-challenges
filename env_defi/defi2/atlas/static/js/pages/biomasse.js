@@ -29,12 +29,13 @@ function renderBio() {
   const dernier = src.v[src.v.length - 1], anDernier = src.y[src.y.length - 1];
   const pente = (src.v[src.v.length - 1] - src.v[src.v.length - 4]) / 3;
   dire('say-bio', {
-    biomass: `La biomasse fournit encore <b>${nf(dernier, 1)} %</b> de l'énergie du pays en ${anDernier}`
-      + ` : bois, charbon et résidus.`,
-    cook: `Seuls <b>${nf(dernier, 1)} %</b> des habitants cuisinent proprement en ${anDernier}, et le taux`
-      + ` ne gagne que ${nf(pente, 1)} point par an : à ce rythme, la cuisson au bois dure encore des décennies.`,
-    renew: `<b>${nf(dernier, 1)} %</b> de renouvelables en ${anDernier} — un chiffre flatteur qui mesure`
-      + ` la dépendance au bois de feu, pas un parc solaire.`
+    biomass: `Part du bois, du charbon et des résidus dans toute l'énergie consommée :`
+      + ` <b>${nf(dernier, 1)} %</b> en ${anDernier}, dernière année disponible.`,
+    cook: `Part des habitants qui cuisinent avec un combustible propre, comme le gaz :`
+      + ` <b>${nf(dernier, 1)} %</b> en ${anDernier}, soit ${nf(pente, 1)} point de plus par an.`
+      + ` À ce rythme, le bois restera longtemps dans les cuisines.`,
+    renew: `Part de l'énergie dite renouvelable : <b>${nf(dernier, 1)} %</b> en ${anDernier}. Ce chiffre`
+      + ` élevé vient surtout du bois de feu, pas du solaire.`
   }[S.bio.ind]);
 
   // --- année repérée sur les courbes : les années de la série forestière
@@ -105,9 +106,8 @@ function renderBio() {
 
   const fo = DATA.forest, iAn = fo.y.indexOf(annee);
   const perdu = fo.v[0] - fo.v[iAn];
-  dire('say-foret', `En ${annee}, il reste <b>${nf(fo.v[iAn], 0)} km²</b> de forêt,`
-    + ` ${nf(perdu, 0)} km² de moins qu'en ${fo.y[0]} — soit ${nf(perdu / fo.v[0] * 100, 0)} % du couvert`
-    + ` parti en ${annee - fo.y[0]} ans. ${repriseForet()}`);
+  dire('say-foret', `En ${annee}, la forêt couvre <b>${nf(fo.v[iAn], 0)} km²</b>, soit`
+    + ` ${nf(perdu, 0)} km² (${nf(perdu / fo.v[0] * 100, 0)} %) de moins qu'en ${fo.y[0]}. ${repriseForet()}`);
 
   const bounds = [1990, 1995, 2000, 2005, 2010, 2015, 2021];
   const rows = [];
@@ -148,15 +148,16 @@ function renderBio() {
        `${nf(p.km2_par_an, 0)} km²/an de ${p.debut} à ${p.fin}`).join(' puis ')}. Les
      écarts entre périodes traduisent ce changement de pente, pas une déforestation
      mesurée année par année.</div>`;
-  dire('say-perte', `Le rythme de perte a changé d'une période à l'autre. ${repriseForet()}`);
+  dire('say-perte', `Surface de forêt perdue pendant chaque période, de la plus forte perte à la plus`
+    + ` faible. ${repriseForet()}`);
 
   tracer('ch-combustibles', { h: 280 });
-  dire('say-ch-combustibles', `${K.C3.annee} : le bois est le combustible principal de`
-    + ` <b>${nf(K.C3.valeur, 1)} %</b> des ménages.`);
+  dire('say-ch-combustibles', `Ce avec quoi les ménages cuisinent. En ${K.C3.annee},`
+    + ` <b>${nf(K.C3.valeur, 1)} %</b> utilisaient surtout le bois.`);
   tracer('ch-cuisson-milieu', { h: 280 });
   const m2 = K.C2.mise_a_jour;
-  dire('say-ch-cuisson-milieu', `${K.C2.annee} : ${nf(K.C2.detail.urbain, 1)} % en ville,`
-    + ` ${nf(K.C2.detail.rural, 1)} % à la campagne. ${majTexte(m2.annee,
-      `${nf(m2.urbain, 1)} % et ${nf(m2.rural, 1)} %`)}.`);
+  dire('say-ch-cuisson-milieu', `Part de la population qui cuisine avec un combustible propre.`
+    + ` En ${K.C2.annee} : ${nf(K.C2.detail.urbain, 1)} % en ville, ${nf(K.C2.detail.rural, 1)} % à la`
+    + ` campagne. ${majTexte(m2.annee, `${nf(m2.urbain, 1)} % en ville, ${nf(m2.rural, 1)} % à la campagne`)}.`);
 }
 

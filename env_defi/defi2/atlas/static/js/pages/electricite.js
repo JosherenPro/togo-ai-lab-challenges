@@ -51,8 +51,9 @@ function renderElec() {
 
   const rythR = rythmeElec(annee, 'rural');
   const ecart1998 = DATA.elecUrb.v[0] - DATA.elecRur.v[0];
-  dire('say-ecart', `En ${annee}, <b>${nf(st.ecart, 1)} points</b> séparent la ville de la campagne`
-    + ` — l'écart était de ${nf(ecart1998, 1)} points en ${DATA.elecNat.y[0]}, ${st.ecart > ecart1998 ? 'il s’est creusé' : 'il s’est réduit'}.`);
+  dire('say-ecart', `Chaque barre est l'écart entre le taux d'accès en ville et à la campagne.`
+    + ` En ${annee} : <b>${nf(st.ecart, 1)} points</b>, contre ${nf(ecart1998, 1)} en ${DATA.elecNat.y[0]} :`
+    + ` l'écart ${st.ecart > ecart1998 ? 's’est creusé' : 's’est réduit'}.`);
   pose('k-rur', nf(st.rur, 1), '%');
   mention('m-rur', rythR.valeur >= 1 ? '--good' : '--crit',
     `${rythR.valeur >= 0 ? '+' : '−'}${nf(Math.abs(rythR.valeur), 1)} pt/an depuis ${rythR.depuis}`);
@@ -81,11 +82,12 @@ function renderElec() {
   const rProj = Math.min(100, st.rur + rythR.valeur * horizon);
   const rFacteur = rythR.valeur > 0 ? ((100 - st.rur) / horizon) / rythR.valeur : Infinity;
   const m5 = K.E5.mise_a_jour;
-  dire('say-rythme', `En prolongeant le rythme ${rythR.depuis}-${annee}, la campagne arriverait à`
-    + ` <b>${nf(rProj, 0)} %</b> en ${cible}, pas 100 : il faudrait multiplier la cadence par`
-    + ` <b>${isFinite(rFacteur) ? nf(rFacteur, 0) : '∞'}</b>. National : recomposé à partir des deux milieux.`
-    + ` Calcul, pas prévision. ${majTexte(m5.annee, `rythme ${m5.depart}-${m5.fin} en zone rurale `
-      + `${signe(m5.rythme)} pt/an, facteur ×${nf(m5.facteur, 1)}`)}.`);
+  dire('say-rythme', `Si le rythme ${rythR.depuis}-${annee} continue, seuls <b>${nf(rProj, 0)} %</b> des`
+    + ` ruraux auront l'électricité en ${cible}, au lieu de 100 %. Pour y arriver, il faudrait raccorder`
+    + ` <b>${isFinite(rFacteur) ? nf(rFacteur, 0) : '∞'} fois</b> plus vite. Le chiffre national combine`
+    + ` ville et campagne. C'est un calcul, pas une prévision. ${majTexte(m5.annee,
+      `au rythme ${m5.depart}-${m5.fin} (${signe(m5.rythme)} points par an), il faudrait aller`
+      + ` ${nf(m5.facteur, 1)} fois plus vite`)}.`);
   // le national projeté se recompose : ville et campagne prolongées séparément
   const projeter = (v, r) => Math.max(0, Math.min(100, v + r * horizon));
   const part = K.E6.detail.part_urbaine / 100;
@@ -111,14 +113,22 @@ function renderElec() {
 
   tracer('ch-coupures', { h: 280 });
   const e8 = K.E8.detail, m8 = K.E8.mise_a_jour, dern = t => t.v[t.v.length - 1];
-  dire('say-ch-coupures', `${K.E8.annee} : <b>${nf(K.E8.valeur, 1)}</b> coupures par mois,`
-    + ` ${nf(dern(e8.entreprises_touchees), 1)} % des entreprises touchées.`
+  const [a0, a1] = e8.coupures_par_mois.y;
+  const evol = (t, unite) => `${nf(t.v[0], 1)}${unite} → ${nf(dern(t), 1)}${unite}`;
+  dire('say-ch-coupures', `Trois mesures, de ${a0} à ${a1} : coupures par mois`
+    + ` (<b>${evol(e8.coupures_par_mois, '')}</b>), entreprises touchées`
+    + ` (<b>${evol(e8.entreprises_touchees, ' %')}</b>), ventes perdues`
+    + ` (<b>${evol(e8.ventes_perdues, ' %')}</b>).`
     + ` ${majTexte(m8.annee, nf(m8.valeur, 1) + ' % des entreprises touchées')}.`);
   tracer('ch-voisins', { h: 280 });
   tracer('ch-solaire', { h: 300 });
-  dire('say-ch-solaire', `${K.T6.detail.station} : <b>${nf(K.T6.valeur, 2)} ${K.T6.unite}</b> (${K.T6.annee}).`);
+  const soleil = K.T6.detail.stations, maxi = nf(K.T6.valeur, 2);
+  dire('say-ch-solaire', `Énergie solaire reçue en moyenne par jour sur un mètre carré`
+    + ` (${K.T6.annee}). Plus la barre est longue, plus un panneau solaire peut produire.`
+    + ` En tête : <b>${soleil.filter(s => nf(s.valeur, 2) === maxi).map(s => s.station).join(' et ')}</b>`
+    + ` (${maxi} ${K.T6.unite}).`);
   const pays = K.E9.detail.pays;
-  dire('say-ch-voisins', `En ${K.E9.annee}, le Togo est au rang <b>${pays.findIndex(p => p.iso3 === 'TGO') + 1}</b>`
-    + ` sur ${pays.length} pays comparés.`);
+  dire('say-ch-voisins', `Part des habitants qui ont l'électricité en ${K.E9.annee}. Le Togo est`
+    + ` <b>${pays.findIndex(p => p.iso3 === 'TGO') + 1}e sur ${pays.length}</b> pays comparés.`);
 }
 

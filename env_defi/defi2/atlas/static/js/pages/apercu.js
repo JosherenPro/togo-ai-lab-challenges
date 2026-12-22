@@ -42,9 +42,8 @@ function renderPrioOverview() {
   }
   const cumul = top.reduce((a, z) => a + z.km2, 0);
   const total = sites.reduce((a, z) => a + z.km2, 0);
-  dire('say-prio-ov', `Les dix sites les plus urgents portent <b>${nf(cumul, 0)} km²</b>,`
-    + ` soit ${nf(cumul / total * 100, 0)} % de la surface des sites cartographiés :`
-    + ` l'essentiel de l'enjeu tient dans une poignée de massifs.`);
+  dire('say-prio-ov', `Les dix sites à protéger en premier couvrent <b>${nf(cumul, 0)} km²</b>,`
+    + ` soit ${nf(cumul / total * 100, 0)} % de la surface de tous les sites cartographiés.`);
 }
 
 function renderOverview() {
@@ -69,9 +68,9 @@ function renderOverview() {
         <td class="n">${nf(g.v, 0)} Gg</td>
         <td class="n">${nf(g.v / totGaz * 100, 1)} %</td></tr>`).join('')
     + '</tbody></table>';
-  dire('say-gaz-ov', `Le CO₂ fait <b>${nf(totCO2 / totGaz * 100, 1)} %</b> des émissions du pays,`
-    + ` mais dans les procédés industriels c'est le méthane qui domine :`
-    + ` le mélange n'est pas le même d'un secteur à l'autre.`);
+  dire('say-gaz-ov', `Chaque barre représente 100 % d'un secteur et montre les gaz qu'il rejette.`
+    + ` Sur l'ensemble du pays, le CO₂ fait <b>${nf(totCO2 / totGaz * 100, 1)} %</b> des émissions ;`
+    + ` dans l'industrie, c'est le méthane qui domine.`);
 
   const e1 = K.E1, e2 = K.E2, e3 = K.E3, c1 = K.C1, f1 = K.F1;
   document.querySelector('#page-overview .hero-val').innerHTML =
@@ -80,9 +79,10 @@ function renderOverview() {
     "Population sans accès à l'électricité · " + e3.annee;
   $('maj-hero').textContent = majTexte(e3.mise_a_jour.annee, nf(e3.mise_a_jour.valeur / 1e6, 2) + ' millions');
   const rural = K.E5.detail.milieux.rural;
-  dire('say-hero', `<b>${nf(K.E4.valeur, 0)} % vivent en milieu rural.</b> En prolongeant le rythme`
-    + ` ${rural.depart}-${rural.fin} (${signe(rural.rythme)} pt/an en zone rurale), la campagne arriverait à`
-    + ` ${nf(K.E6.detail.rural, 0)} % d'accès en ${K.E6.annee}, pas 100 %. C'est un calcul, pas une prévision.`);
+  dire('say-hero', `<b>${nf(K.E4.valeur, 0)} % d'entre eux vivent à la campagne.</b> Si le rythme`
+    + ` ${rural.depart}-${rural.fin} continue (${signe(rural.rythme)} point par an), seuls`
+    + ` ${nf(K.E6.detail.rural, 0)} % des ruraux auront l'électricité en ${K.E6.annee}, au lieu de 100 %.`
+    + ` C'est un calcul, pas une prévision.`);
   tracer('ch-hero', { h: 150 });
 
   const carte = (cle, valeur, unite, coul, mention) => {
@@ -102,7 +102,9 @@ function renderOverview() {
   carte('f1', nf(f1.valeur, 0), 'km²', '--crit',
     `${signe(K.F2.detail.perte_pct)} % · ${K.F2.annee}`);
   fiche('k-o-f1', ['F1'], repriseForet());
-  dire('say-mini', `Depuis ${K.F2.annee.split('-')[0]}, la forêt a reculé de ${nf(-K.F2.valeur, 0)} km². ${repriseForet()}`);
+  dire('say-mini', `À gauche, la surface de forêt : <b>${nf(-K.F2.valeur, 0)} km²</b> perdus depuis`
+    + ` ${K.F2.annee.split('-')[0]}. ${repriseForet()} À droite, la part du bois et des déchets dans`
+    + ` l'énergie consommée. Ces courbes ne prouvent pas que l'un cause l'autre.`);
 
   tracer('ch-traj', { h: 225 });
   tracer('ch-forest-mini', { h: 235 });

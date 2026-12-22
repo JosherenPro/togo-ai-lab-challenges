@@ -30,10 +30,11 @@ function renderCarbone() {
   $('lg-gaz').hidden = !tousGaz;
   $('ch-sect').hidden = tousGaz;
   dire('src-sect', tousGaz
-    ? `Un seul secteur, agriculture, forêts et terres, porte l'essentiel du bilan : les autres`
-      + ` tiennent ensemble dans la petite part restante.`
-    : `Le premier secteur change avec le gaz : ${Object.values(K.G2.detail.premier_secteur_par_gaz)
-        .map(p => `${p.libelle} (${nf(p.part, 0)} %)`).join(', ')} pour le CO₂, le CH₄ puis le N₂O.`);
+    ? `Émissions de chaque secteur, découpées par gaz. L'agriculture, les forêts et les terres`
+      + ` pèsent beaucoup plus que tous les autres secteurs réunis.`
+    : `Secteurs classés pour ce seul gaz. Le premier n'est pas le même d'un gaz à l'autre : ${
+        Object.values(K.G2.detail.premier_secteur_par_gaz)
+          .map(p => `${p.libelle} (${nf(p.part, 0)} %)`).join(', ')} pour le CO₂, le CH₄ puis le N₂O.`);
 
   if (tousGaz) {
     tracer('ch-gaz', { h: 300 });
@@ -59,10 +60,12 @@ function renderCarbone() {
     `${nf(secteur('energie').part, 1)} % du total`);
   carte('elec', ['G3'], nf(K.G3.valeur, 3), 'Mt', '--serious',
     `${K.G3.annee} · ×${nf(K.G3.detail.multiplication, 1)} depuis 1990`);
-  dire('say-carb', `En ${K.G4.annee}, la production d'électricité pèse <b>${nf(K.G4.valeur, 1)} %</b> de l'inventaire`
-    + ` national.`);
+  dire('say-carb', `CO₂ rejeté par la production d'électricité, en millions de tonnes (Mt). Il a`
+    + ` fortement augmenté depuis 1990, mais ne pèse que <b>${nf(K.G4.valeur, 1)} %</b> des émissions`
+    + ` du pays en ${K.G4.annee}.`);
 
   tracer('ch-voisins-co2', { h: 280 });
-  dire('say-ch-voisins-co2', `${K.G5.annee} : <b>${nf(K.G5.valeur, 2)} t</b> de CO₂ par habitant au Togo.`);
+  dire('say-ch-voisins-co2', `Tonnes de CO₂ par habitant en ${K.G5.annee}, énergies fossiles et ciment`
+    + ` seulement. Au Togo : <b>${nf(K.G5.valeur, 2)} t</b>.`);
 }
 
