@@ -149,11 +149,11 @@ const S = {
 
 const PAGES = {
   overview: { eyebrow: 'Synthèse nationale', title: "Vue d'ensemble", sub: "Où en est le Togo sur l'accès universel à l'électricité en 2030, et comment évolue la forêt ?" },
-  elec: { eyebrow: 'Axe 01 · Électrification', title: 'La fracture ville – campagne', sub: "Le déficit d'accès est presque entièrement rural : c'est là que se joue la cible 2030." },
+  elec: { eyebrow: 'Axe 01 · Électrification', title: 'L’accès à l’électricité : villes, campagnes et fiabilité', sub: "Le déficit d'accès est presque entièrement rural : c'est là que se joue la cible 2030." },
   bio: { eyebrow: 'Axe 02 · Biomasse & forêts', title: 'Bois-énergie et forêts', sub: "La plupart des ménages cuisinent au bois ou au charbon, et le couvert forestier a reculé depuis 1990." },
   carbone: { eyebrow: 'Axe 03 · Bilan carbone', title: 'D’où viennent les émissions du Togo', sub: "Agriculture, forêts et terres dominent le bilan ; la production d'électricité pèse peu, mais elle augmente." },
-  climat: { eyebrow: 'Axe 04 · Climatologie', title: `${K.T3.valeur} stations, ${K.T3.annee}`, sub: "Série courte : on lit des écarts entre stations, pas une tendance climatique." },
-  carto: { eyebrow: 'Axe 05 · Cartographie & action', title: 'Où investir en premier', sub: `${K.Z1.valeur} forêts classées et zones protégées, du grand massif au bosquet péri-urbain.` },
+  climat: { eyebrow: 'Axe 04 · Climatologie', title: 'Le climat du sud au nord', sub: `${K.T3.valeur} stations, ${K.T3.annee}. Série courte : on lit des écarts entre stations, pas une tendance climatique.` },
+  carto: { eyebrow: 'Axe 05 · Forêts protégées', title: 'Quelles forêts protéger en premier', sub: `${K.Z1.valeur} forêts classées et zones protégées, du grand massif au bosquet péri-urbain.` },
   reco: { eyebrow: 'Décision · Recommandations', title: 'Simulateur et recommandations', sub: "Tester une cible d'accès, puis les décisions et leurs preuves." },
   methode: { eyebrow: 'Annexe', title: 'Méthode et données', sub: 'Indicateurs, sources, limites et téléchargements.' },
 };
@@ -254,9 +254,9 @@ Object.entries({
   'ch-hero': ['E3'], 'ch-traj': ['E1'], 'ch-forest-mini': ['F4'], 'ch-map-ov': ['Z7'],
   'ch-gaz-ov': ['G1'], 'ch-gap': ['E2'], 'ch-elec': ['E1'], 'tbl-rythme': ['E5', 'E6'],
   'ch-coupures': ['E8'], 'ch-voisins': ['E9'], 'ch-bio': ['C5'],
-  'ch-forest': ['F3'], 'ch-forestloss': ['F3'], 'ch-combustibles': ['C3'], 'ch-sect': ['G1'],
+  'ch-forest': ['F3'], 'ch-combustibles': ['C3'], 'ch-sect': ['G1'],
   'ch-co2': ['G3'], 'ch-voisins-co2': ['G5'], 'ch-heat': ['T3'],
-  'ch-gradient': ['T2'], 'ch-solaire': ['T6'], 'ch-fraicheur': ['T5'], 'ch-region': ['Z2'],
+  'ch-gradient': ['T2'], 'ch-gradient-ov': ['T2'], 'ch-solaire': ['T6'], 'ch-fraicheur': ['T5'], 'ch-region': ['Z2'],
   'tbl-top10': ['Z7'], 'sim-res': ['E5'], 'ch-reco': ['E6']
 }).forEach(([hote, ids]) => {
   const b = $(hote).closest('.panel, .hero').querySelector('.aide-bulle');

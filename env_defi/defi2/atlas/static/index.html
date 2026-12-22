@@ -58,7 +58,7 @@
       <button class="nav-item" data-page="bio"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.3 5.5 9h2.7L5 13.7h10L11.8 9h2.7L10 2.3Z"/><path d="M10 13.7v4"/></svg></span><span class="lbl">Biomasse &amp; forêts</span></button>
       <button class="nav-item" data-page="carbone"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.9h8a3.1 3.1 0 0 0 .3-6.3 4.4 4.4 0 0 0-8.5 1.2A2.6 2.6 0 0 0 6 14.9Z"/></svg></span><span class="lbl">Bilan carbone</span></button>
       <button class="nav-item" data-page="climat"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 12.2V4.6a1.7 1.7 0 1 1 3.4 0v7.6a3.2 3.2 0 1 1-3.4 0Z"/><path d="M10 7.8v4.8"/></svg></span><span class="lbl">Climatologie</span></button>
-      <button class="nav-item" data-page="carto"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.7s5-5.3 5-8.4a5 5 0 1 0-10 0c0 3.1 5 8.4 5 8.4Z"/><circle cx="10" cy="9.2" r="1.9"/></svg></span><span class="lbl">Cartographie &amp; action</span></button>
+      <button class="nav-item" data-page="carto"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.7s5-5.3 5-8.4a5 5 0 1 0-10 0c0 3.1 5 8.4 5 8.4Z"/><circle cx="10" cy="9.2" r="1.9"/></svg></span><span class="lbl">Forêts protégées</span></button>
       <div class="nav-group">Décision</div>
       <button class="nav-item" data-page="reco"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="3.2"/><circle cx="10" cy="10" r="0.9" fill="currentColor"/></svg></span><span class="lbl">Recommandations</span></button>
       <button class="nav-item" data-page="methode"><span class="idx" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h9l3 3v11H4Z"/><path d="M7 9h6M7 12h6"/></svg></span><span class="lbl">Méthode &amp; données</span></button>
@@ -155,6 +155,8 @@
     <!-- ============ VUE D'ENSEMBLE ============ -->
     <section class="page is-active" id="page-overview">
       <div class="grid">
+        <div class="c7 ov-gauche">
+          <div class="grid">
         <div class="hero">
           <div>
             <div class="eyebrow">Population sans accès à l'électricité · 2022</div>
@@ -168,8 +170,6 @@
           </div>
         </div>
 
-        <div class="c12">
-          <div class="grid">
             <div class="c3"><div class="kpi">
               <div class="kpi-label">Accès à l'électricité, national</div>
               <div class="kpi-val" id="k-o-e1"></div>
@@ -193,11 +193,27 @@
           </div>
         </div>
 
+        <div class="c5 ov-carte">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Les forêts classées et zones protégées du pays, sur la carte administrative. Plus le rond est gros, plus le site est étendu ; plus la teinte est foncée, plus sa note de priorité est haute.<b>Ce que montre la figure</b>La surface protégée est très inégale : quelques grands sites en portent l'essentiel. Le bouton bascule entre la carte et le classement chiffré des dix premiers sites.<b>Source</b>geodata.gouv.tg · MULTIPOLYGON WGS84 → centroïde + aire projetée · indice de priorité détaillé sur l'axe 05 — enjeu, fragilité de statut, stress thermique</span></button>Carte de priorisation</div>
+              </div>
+              <div class="panel-sel"><span id="sel-vue-ov"></span><button class="voir-plus" type="button" data-vers="carto" aria-label="Ouvrir la page Forêts protégées">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button></div>
+            </div>
+            <div class="panel-body">
+              <div class="chart" id="ch-map-ov"></div>
+              <div class="tblwrap" id="tbl-prio-ov"></div>
+            </div>
+            <div class="src" id="say-prio-ov"></div>
+          </div>
+        </div>
+
         <div class="c6">
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Sur cent habitants, combien ont l'électricité à la maison. Trois courbes : l'ensemble du pays, les villes, les campagnes.<b>Ce que montre la figure</b>Les villes sont presque toutes raccordées, les campagnes très peu, et l'écart entre les deux ne se réduit pas.<b>Source</b>WDI · EG.ELC.ACCS.ZS / .RU.ZS / .UR.ZS — 1998-2022</span></button>Trajectoire vers l'accès universel</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Sur cent habitants, combien ont l'électricité à la maison. Trois courbes : l'ensemble du pays, les villes, les campagnes.<b>Ce que montre la figure</b>Les villes sont presque toutes raccordées, les campagnes très peu, et l'écart entre les deux ne se réduit pas.<b>Source</b>WDI · EG.ELC.ACCS.ZS / .RU.ZS / .UR.ZS — 1998-2022</span></button>Accès à l'électricité : pays, villes, campagnes</div>
               </div>
               <button class="voir-plus" type="button" data-vers="elec" aria-label="Ouvrir la page Électrification">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button>
             </div>
@@ -212,7 +228,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>À gauche, la surface de forêt qui reste dans le pays. À droite, la part du bois dans toute l'énergie consommée.<b>Ce que montre la figure</b>Les deux séries sont placées côte à côte. Elles ne prouvent pas que le bois de feu cause le recul de la forêt. Deux mesures différentes, donc deux cadres — jamais deux échelles sur un même dessin.<b>Source</b>WDI · AG.LND.FRST.K2 (1990-2021) · EG.USE.COMB.* (1971-2014)</span></button>Forêt et biomasse, côte à côte</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>À gauche, la surface de forêt qui reste dans le pays. À droite, la part du bois dans toute l'énergie consommée.<b>Ce que montre la figure</b>Les deux séries sont placées côte à côte. Elles ne prouvent pas que le bois de feu cause le recul de la forêt. Deux mesures différentes, donc deux cadres — jamais deux échelles sur un même dessin.<b>Source</b>WDI · AG.LND.FRST.K2 (1990-2021) · EG.USE.COMB.* (1971-2014)</span></button>Surface de forêt et part de la biomasse</div>
               </div>
               <button class="voir-plus" type="button" data-vers="bio" aria-label="Ouvrir la page Biomasse & forêts">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button>
             </div>
@@ -233,27 +249,12 @@
         </div>
 
 
-        <div class="c6">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Les forêts classées et zones protégées du pays, sur la carte administrative. Plus le rond est gros, plus le site est étendu ; plus la teinte est foncée, plus sa note de priorité est haute.<b>Ce que montre la figure</b>La surface protégée est très inégale : quelques grands sites en portent l'essentiel. Le bouton bascule entre la carte et le classement chiffré des dix premiers sites.<b>Source</b>geodata.gouv.tg · MULTIPOLYGON WGS84 → centroïde + aire projetée · indice de priorité détaillé sur l'axe 05 — enjeu, fragilité de statut, stress thermique</span></button>Carte de priorisation</div>
-              </div>
-              <div class="panel-sel"><span id="sel-vue-ov"></span><button class="voir-plus" type="button" data-vers="carto" aria-label="Ouvrir la page Cartographie & action">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button></div>
-            </div>
-            <div class="panel-body">
-              <div class="chart" id="ch-map-ov"></div>
-              <div class="tblwrap" id="tbl-prio-ov"></div>
-            </div>
-            <div class="src" id="say-prio-ov"></div>
-          </div>
-        </div>
 
         <div class="c6">
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>De quel gaz sont faites les émissions de chaque grand secteur. Chaque barre vaut 100 % du secteur : on lit la composition, pas le volume.<b>Ce que montre la figure</b>Le gaz carbonique domine dans le secteur agriculture et terres et dans l'énergie ; le méthane domine dans les procédés industriels et les déchets. Attention : le secteur des terres écrase le total en volume, une barre courte ici peut peser très peu en réalité.<b>Source</b>Inventaire GES 2018 · secteur × type de gaz · Gg CO₂-équivalent</span></button>Répartition des gaz par type</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>De quel gaz sont faites les émissions de chaque grand secteur. La longueur de la barre donne le volume, les couleurs les gaz.<b>Ce que montre la figure</b>Le gaz carbonique domine dans le secteur agriculture et terres et dans l'énergie ; le méthane domine dans les procédés industriels et les déchets. Le secteur des terres écrase tous les autres : les plus petites barres se lisent sur leur total.<b>Source</b>Inventaire GES 2018 · secteur × type de gaz · Gg CO₂-équivalent</span></button>Émissions par secteur et par gaz</div>
               </div>
               <button class="voir-plus" type="button" data-vers="carbone" aria-label="Ouvrir la page Bilan carbone">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button>
             </div>
@@ -265,6 +266,20 @@
             <div class="src" id="say-gaz-ov"></div>
           </div>
         </div>
+
+        <div class="c6">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Température maximale moyenne des stations selon leur latitude. Une association, pas une cause.</span></button>Température maximale, du sud au nord</div>
+              </div>
+              <button class="voir-plus" type="button" data-vers="climat" aria-label="Ouvrir la page Climatologie">Voir plus<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h7M6 2.5l3 3-3 3"/></svg></button>
+            </div>
+            <div class="panel-body"><div class="chart" id="ch-gradient-ov"></div></div>
+            <div class="src" id="say-gradient-ov"></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -305,23 +320,11 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>La distance entre la ville et la campagne : combien d'habitants sur cent séparent les deux, chaque année.<b>Ce que montre la figure</b>La figure montre comment cette distance a évolué ; l'année choisie est mise en évidence. Choisir une année ici met à jour toute la page.<b>Source</b>Calcul : accès urbain − accès rural</span></button>Écart urbain – rural</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Sur cent habitants, combien ont l'électricité à la maison, selon qu'ils vivent en ville ou à la campagne.<b>Ce que montre la figure</b>La ville part de bien plus haut que la campagne. Les deux courbes montent, mais elles s'éloignent au lieu de se rejoindre. Le choix de l'année met à jour toute la page.<b>Source</b>WDI · EG.ELC.ACCS.ZS · .RU.ZS · .UR.ZS</span></button>Accès à l'électricité en ville et à la campagne</div>
               </div>
               <div class="panel-sel">
                 <span class="flabel">Année</span>
                 <select class="fs" id="sel-annee" aria-label="Année de référence de la page"></select>
-              </div>
-            </div>
-            <div class="panel-body"><div class="chart" id="ch-gap"></div></div>
-            <div class="src" id="say-ecart"></div>
-          </div>
-        </div>
-
-        <div class="c6">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Sur cent habitants, combien ont l'électricité à la maison, selon qu'ils vivent en ville ou à la campagne.<b>Ce que montre la figure</b>La ville part de bien plus haut que la campagne. Les deux courbes montent, mais elles s'éloignent au lieu de se rejoindre.<b>Source</b>WDI · EG.ELC.ACCS.ZS · .RU.ZS · .UR.ZS</span></button>La fracture ville – campagne ne se referme pas</div>
               </div>
             </div>
             <div class="panel-body">
@@ -330,6 +333,19 @@
             <div class="src">Part des habitants qui ont l'électricité, une courbe par milieu. Villes et campagnes progressent, mais l'écart entre elles est plus grand qu'en 1998.</div>
           </div>
         </div>
+
+        <div class="c6">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>La distance entre la ville et la campagne : combien d'habitants sur cent séparent les deux, chaque année.<b>Ce que montre la figure</b>La figure montre comment cette distance a évolué ; l'année choisie est mise en évidence.<b>Source</b>Calcul : accès urbain − accès rural</span></button>Écart urbain – rural</div>
+              </div>
+            </div>
+            <div class="panel-body"><div class="chart" id="ch-gap"></div></div>
+            <div class="src" id="say-ecart"></div>
+          </div>
+        </div>
+
 
         <div class="c6">
           <div class="panel">
@@ -358,23 +374,11 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Part de la population ayant l'électricité, au Togo et chez ses voisins.</span></button>Togo et pays voisins</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Part de la population ayant l'électricité, au Togo et chez ses voisins.</span></button>Accès à l'électricité, Togo et voisins</div>
               </div>
             </div>
             <div class="panel-body"><div class="chart" id="ch-voisins"></div></div>
             <div class="src" id="say-ch-voisins"></div>
-          </div>
-        </div>
-
-        <div class="c12">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Ensoleillement annuel moyen à la position de chaque station.</span></button>Potentiel solaire</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="chart" id="ch-solaire"></div></div>
-            <div class="src" id="say-ch-solaire"></div>
           </div>
         </div>
 
@@ -409,49 +413,6 @@
           <div class="kpi-delta" id="m-perte"></div>
         </div></div>
 
-        <div class="c7">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>La dépendance du pays au bois de feu, vue par l'indicateur choisi : la part du bois dans l'énergie, l'accès à une cuisine sans fumée, ou la part dite « renouvelable » — qui compte aussi le bois de feu.<b>Ce que montre la figure</b>Quel que soit l'angle, le constat tient : la quasi-totalité des ménages cuisine encore au bois ou au charbon. La zone grisée signale un changement de méthode de comptage en 1990 : la chute apparente n'est pas réelle.<b>Source</b>WDI · combustibles renouvelables et déchets (% énergie totale), 1971-2014</span></button><span id="ttl-bio">Combustibles renouvelables et déchets</span></div>
-              </div>
-              <div class="panel-sel" id="sel-bio"></div>
-              
-            </div>
-            <div class="panel-body">
-              <div class="chart" id="ch-bio"></div>
-            </div>
-            <div class="src" id="say-bio"></div>
-          </div>
-        </div>
-
-        <div class="c5">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>La surface totale couverte de forêt dans le pays, en kilomètres carrés.<b>Ce que montre la figure</b>Le couvert a reculé depuis le début de la série. Attention : la courbe est reconstituée entre deux inventaires espacés, elle ne mesure pas chaque année.<b>Source</b>WDI · AG.LND.FRST.K2, 1990-2021</span></button>Évolution du couvert forestier</div>
-              </div>
-              <div class="panel-sel">
-                <span class="flabel">Année</span>
-                <select class="fs" id="sel-annee-foret" aria-label="Année repérée sur les courbes"></select>
-              </div>
-            </div>
-            <div class="panel-body"><div class="chart" id="ch-forest"></div></div>
-            <div class="src" id="say-foret"></div>
-          </div>
-        </div>
-
-        <div class="c12">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Combien de forêt a disparu pendant chaque période : cinq ans, sauf 2015-2021 qui en compte six. La barre de droite permet de comparer d'un coup d'œil, la colonne chiffrée donne la valeur exacte.<b>Ce que montre la figure</b>Les années 1990 ont été les plus destructrices ; le rythme a ensuite ralenti. Là encore, ces écarts reflètent la façon dont la donnée a été reconstituée autant que la réalité du terrain.<b>Source</b>Calcul : différence de superficie entre bornes de période · WDI</span></button>Perte forestière par période</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="tblwrap" id="ch-forestloss"></div></div>
-            <div class="src" id="say-perte"></div>
-          </div>
-        </div>
         <div class="c6">
           <div class="panel">
             <div class="panel-head">
@@ -476,6 +437,40 @@
           </div>
         </div>
 
+        <div class="c7">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>La dépendance du pays au bois de feu, vue par l'indicateur choisi : la part du bois dans l'énergie, l'accès à une cuisine sans fumée, ou la part dite « renouvelable » — qui compte aussi le bois de feu.<b>Ce que montre la figure</b>Quel que soit l'angle, le constat tient : la quasi-totalité des ménages cuisine encore au bois ou au charbon. La zone grisée signale un changement de méthode de comptage en 1990 : la chute apparente n'est pas réelle.<b>Source</b>WDI · combustibles renouvelables et déchets (% énergie totale), 1971-2014</span></button><span id="ttl-bio">Combustibles renouvelables et déchets</span></div>
+              </div>
+              <div class="panel-sel" id="sel-bio"></div>
+              
+            </div>
+            <div class="panel-body">
+              <div class="chart" id="ch-bio"></div>
+            </div>
+            <div class="src" id="say-bio"></div>
+          </div>
+        </div>
+
+        <div class="c5">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>La surface totale couverte de forêt dans le pays, en kilomètres carrés.<b>Ce que montre la figure</b>Le couvert a reculé depuis le début de la série. Attention : la courbe est reconstituée entre deux inventaires espacés, elle ne mesure pas chaque année. Les pointillés viennent d'une source plus récente.<b>Source</b>WDI · AG.LND.FRST.K2, 1990-2021</span></button>Évolution du couvert forestier</div>
+              </div>
+              <div class="panel-sel">
+                <span class="flabel">Année</span>
+                <select class="fs" id="sel-annee-foret" aria-label="Année repérée sur les courbes"></select>
+              </div>
+            </div>
+            <div class="panel-body"><div class="chart" id="ch-forest"></div></div>
+            <div class="src" id="say-foret"></div>
+          </div>
+        </div>
+
+
+
       </div>
     </section>
 
@@ -490,7 +485,7 @@
         </div></div>
         <div class="c3"><div class="kpi">
           <span class="kpi-ico haut" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19V9.2"/><path d="M11 12.2c-2.7 0-4.1-1.9-4.1-4.1 2.7 0 4.1 1.9 4.1 4.1Z"/><path d="M11 12.2c2.7 0 4.1-1.9 4.1-4.1-2.7 0-4.1 1.9-4.1 4.1Z"/><path d="M4 19h14"/></svg></span>
-          <div class="kpi-label">Part du secteur AFAT</div>
+          <div class="kpi-label">Part agriculture et terres</div>
           <div class="kpi-val" id="k-afat"></div>
           <div class="kpi-delta" id="m-afat"></div>
         </div></div>
@@ -511,7 +506,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title" id="ttl-sect"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>D'où viennent les gaz qui réchauffent le climat : quelle activité en rejette le plus.Sur « Tous gaz », la carte montre en plus de quoi ces rejets sont faits : gaz carbonique, méthane ou protoxyde d'azote.<b>Ce que montre la figure</b>Le secteur qui réunit agriculture, forêts et terres dépasse de loin tous les autres. Il rejette presque uniquement du gaz carbonique ; les déchets, eux, surtout du méthane.<b>Source</b>Inventaire GES 2018 · secteur × type de gaz · Gg</span></button>Émissions par secteur ·&nbsp;<span id="ttl-gaz">tous gaz</span></div>
+                <div class="panel-title" id="ttl-sect"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>D'où viennent les gaz qui réchauffent le climat : quelle activité en rejette le plus.Sur « Tous gaz », la carte montre en plus de quoi ces rejets sont faits : gaz carbonique, méthane ou protoxyde d'azote.<b>Ce que montre la figure</b>Le secteur qui réunit agriculture, forêts et terres dépasse de loin tous les autres. Il rejette presque uniquement du gaz carbonique ; les déchets, eux, surtout du méthane.<b>Source</b>Inventaire GES 2018 · secteur × type de gaz · Gg</span></button><span>Émissions par secteur · <span id="ttl-gaz">tous gaz</span></span></div>
               </div>
               <div class="panel-sel" id="sel-gaz"></div>
             </div>
@@ -528,14 +523,14 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Ce que rejette la production d'électricité du pays, année après année.<b>Ce que montre la figure</b>Les rejets ont fortement augmenté depuis le début de la série. Produire plus de courant alourdit ce poste si les centrales brûlent du fossile.<b>Source</b>opendata.gouv.tg (WDI) · CO₂ Power Industry (Energy), Mt CO₂e</span></button>Le carbone de la production d'électricité, 1990 – 2022</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Ce que rejette la production d'électricité du pays, année après année.<b>Ce que montre la figure</b>Les rejets ont fortement augmenté depuis le début de la série. Produire plus de courant alourdit ce poste si les centrales brûlent du fossile.<b>Source</b>opendata.gouv.tg (WDI) · CO₂ Power Industry (Energy), Mt CO₂e</span></button>CO₂ de la production d'électricité, 1990 – 2022</div>
               </div>
             </div>
             <div class="panel-body"><div class="chart" id="ch-co2"></div></div>
             <div class="src" id="say-carb"></div>
           </div>
         </div>
-        <div class="c6">
+        <div class="c12">
           <div class="panel">
             <div class="panel-head">
               <div>
@@ -578,7 +573,19 @@
           <div class="kpi-delta" id="m-nb"></div>
         </div></div>
 
-        <div class="c8">
+        <div class="c12">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Température maximale moyenne des stations selon leur latitude. Une association, pas une cause.</span></button>Température maximale, du sud au nord</div>
+              </div>
+            </div>
+            <div class="panel-body"><div class="chart" id="ch-gradient"></div></div>
+            <div class="src" id="say-ch-gradient"></div>
+          </div>
+        </div>
+
+        <div class="c12">
           <div class="panel">
             <div class="panel-head">
               <div>
@@ -588,6 +595,18 @@
             </div>
             <div class="panel-body"><div class="tblwrap" id="ch-heat"></div></div>
             <div class="src" id="say-heat"></div>
+          </div>
+        </div>
+
+        <div class="c8">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Mois chauds et degrés-jours par station. Les seuils sont des conventions réglables.</span></button>Besoin de fraîcheur</div>
+              </div>
+            </div>
+            <div class="panel-body"><div class="reglages"><label>Seuil de mois chaud (°C) <input class="fs" type="number" id="in-seuil" min="15" max="45" step="0.5" value="35"></label><label>Base des degrés-jours (°C) <input class="fs" type="number" id="in-base" min="15" max="45" step="0.5" value="24"></label></div><div class="chart" id="ch-fraicheur"></div></div>
+            <div class="src" id="say-ch-fraicheur"></div>
           </div>
         </div>
 
@@ -611,29 +630,7 @@
           </div>
         </div>
 
-        <div class="c12">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Température maximale moyenne des stations selon leur latitude. Une association, pas une cause.</span></button>Gradient sud-nord</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="chart" id="ch-gradient"></div></div>
-            <div class="src" id="say-ch-gradient"></div>
-          </div>
-        </div>
 
-        <div class="c12">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Mois chauds et degrés-jours par station. Les seuils sont des conventions réglables.</span></button>Besoin de fraîcheur</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="reglages"><label>Seuil de mois chaud (°C) <input class="fs" type="number" id="in-seuil" min="15" max="45" step="0.5" value="35"></label><label>Base des degrés-jours (°C) <input class="fs" type="number" id="in-base" min="15" max="45" step="0.5" value="24"></label></div><div class="chart" id="ch-fraicheur"></div></div>
-            <div class="src" id="say-ch-fraicheur"></div>
-          </div>
-        </div>
 
       </div>
     </section>
@@ -761,6 +758,20 @@
           <div class="panel">
             <div class="panel-head">
               <div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Où en arrivent la ville et la campagne si le rythme des trois dernières années se prolonge jusqu'à l'horizon choisi.<b>Ce que montre la figure</b>La zone grisée est de la projection, pas de la mesure. Les deux courbes ne convergent pas : l'écart ville – campagne se referme trop lentement pour que la moyenne nationale atteigne l'accès universel.<b>Source</b>WDI EG.ELC.ACCS.ZS / .RU.ZS / .UR.ZS · prolongement linéaire du rythme 2019-2022, hors effet de programme</span></button>Projection de l'accès à l'électricité</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart" id="ch-reco"></div>
+            </div>
+            <div class="src" id="say-traj"></div>
+          </div>
+        </div>
+
+        <div class="c12">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
                 <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Chaque recommandation du dictionnaire s'appuie sur des indicateurs affichés dans le tableau de bord.<b>Comment le lire</b>Constat et décision à gauche ; à droite les indicateurs qui la fondent. Ce sont des recommandations, donc des jugements : les chiffres sont vérifiables, les arbitrages se discutent.<b>Source</b>Chiffres repris des axes 01 à 05 · projections linéaires au rythme observé 2019-2022</span></button>Recommandations et preuves</div>
               </div>
               
@@ -774,15 +785,14 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Où en arrivent la ville et la campagne si le rythme des trois dernières années se prolonge jusqu'à l'horizon choisi.<b>Ce que montre la figure</b>La zone grisée est de la projection, pas de la mesure. Les deux courbes ne convergent pas : l'écart ville – campagne se referme trop lentement pour que la moyenne nationale atteigne l'accès universel.<b>Source</b>WDI EG.ELC.ACCS.ZS / .RU.ZS / .UR.ZS · prolongement linéaire du rythme 2019-2022, hors effet de programme</span></button>Trajectoire vers l'accès universel</div>
+                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Ensoleillement annuel moyen à la position de chaque station.</span></button>Potentiel solaire</div>
               </div>
             </div>
-            <div class="panel-body">
-              <div class="chart" id="ch-reco"></div>
-            </div>
-            <div class="src" id="say-traj"></div>
+            <div class="panel-body"><div class="chart" id="ch-solaire"></div></div>
+            <div class="src" id="say-ch-solaire"></div>
           </div>
         </div>
+
       </div>
     </section>
     <!-- ============ MÉTHODE ET DONNÉES ============ -->

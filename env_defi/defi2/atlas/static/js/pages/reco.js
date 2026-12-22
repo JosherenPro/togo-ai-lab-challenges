@@ -146,6 +146,12 @@ async function renderReco() {
       </div>
     </div>`).join('');
 
+  tracer('ch-solaire', { h: 300 });
+  const soleil = K.T6.detail.stations, maxi = nf(K.T6.valeur, 2);
+  dire('say-ch-solaire', `Énergie solaire reçue en moyenne par jour sur un mètre carré`
+    + ` (${K.T6.annee}). Plus la barre est longue, plus un panneau solaire peut produire.`
+    + ` En tête : <b>${soleil.filter(s => nf(s.valeur, 2) === maxi).map(s => s.station).join(' et ')}</b>`
+    + ` (${maxi} ${K.T6.unite}).`);
   tracer('ch-reco', { horizon: H, h: 268 });
   dire('say-traj', `Les courbes prolongent le rythme des trois dernières années (la zone grisée est la`
     + ` projection). En ${H}, le pays arriverait à <b>${nf(proj.national, 1)} %</b> d'accès et la campagne`

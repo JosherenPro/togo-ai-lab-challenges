@@ -23,19 +23,18 @@ function renderPrioOverview() {
                       p => { S.overview.page = p; renderPrioOverview(); });
   S.overview.page = pg.page;
   if (carte) {
-    tracer('ch-map-ov', { h: 470 });
+    tracer('ch-map-ov', { h: 470, stations: false });
   } else {
+    // colonne étroite : préfecture sous le nom, le statut de classement reste sur sa page
     $('tbl-prio-ov').innerHTML = `<table class="tbl tbl-compact"><thead><tr>
-      <th>#</th><th>Site</th><th>Région · préfecture</th><th class="n">Superficie</th>
-      <th>Classement</th><th style="min-width:104px">Priorité</th></tr></thead><tbody>`
+      <th>#</th><th>Site</th><th class="n">km²</th><th style="min-width:92px">Priorité</th></tr></thead><tbody>`
       + classes.slice(pg.debut, pg.fin).map((z, i) => `<tr>
         <td class="n" style="width:22px">${pg.debut + i + 1}</td>
-        <td class="strong">${z.nom}</td>
-        <td>${z.reg} · ${z.pref}</td>
-        <td class="n">${nf(z.km2, 1)} km²</td>
-        <td>${z.doc ? '<span class="sev sev-warn">Non documenté</span>' : z.date}</td>
-        <td><div style="display:flex;align-items:center;gap:9px">
-          <span class="minibar-track" style="flex:1;min-width:40px"><span class="minibar" style="width:${z.score}%"></span></span>
+        <td><span class="strong">${z.nom.replace(/^Forêt classée (de |des |d')?/, '')}</span>
+          <div style="color:var(--ink-3);font-size:11px">${z.pref}</div></td>
+        <td class="n">${nf(z.km2, 1)}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="minibar-track" style="flex:1;min-width:36px"><span class="minibar" style="width:${z.score}%"></span></span>
           <span class="n" style="min-width:34px;text-align:right">${nf(z.score, 1)}</span></div></td></tr>`).join('')
       + '</tbody></table>' + pg.html;
     pg.brancher($('tbl-prio-ov'));
@@ -53,8 +52,7 @@ function renderOverview() {
 
   renderPrioOverview();
 
-  // --- composition des émissions, gaz par gaz : chaque barre vaut 100 % de son
-  //     secteur, on y lit un mélange et non un volume
+  // --- émissions par secteur, empilées par gaz
   tracer('ch-gaz-ov', { h: 250 });
   const totGaz = Object.values(GES).reduce((a, g) => a + g.Total, 0);
   const totCO2 = Object.values(GES).reduce((a, g) => a + g.CO2, 0);
@@ -68,7 +66,7 @@ function renderOverview() {
         <td class="n">${nf(g.v, 0)} Gg</td>
         <td class="n">${nf(g.v / totGaz * 100, 1)} %</td></tr>`).join('')
     + '</tbody></table>';
-  dire('say-gaz-ov', `Chaque barre représente 100 % d'un secteur et montre les gaz qu'il rejette.`
+  dire('say-gaz-ov', `La longueur d'une barre donne ce que rejette le secteur, les couleurs les gaz.`
     + ` Sur l'ensemble du pays, le CO₂ fait <b>${nf(totCO2 / totGaz * 100, 1)} %</b> des émissions ;`
     + ` dans l'industrie, c'est le méthane qui domine.`);
 
@@ -105,6 +103,10 @@ function renderOverview() {
   dire('say-mini', `À gauche, la surface de forêt : <b>${nf(-K.F2.valeur, 0)} km²</b> perdus depuis`
     + ` ${K.F2.annee.split('-')[0]}. ${repriseForet()} À droite, la part du bois et des déchets dans`
     + ` l'énergie consommée. Ces courbes ne prouvent pas que l'un cause l'autre.`);
+
+  tracer('ch-gradient-ov', { h: 250 });
+  dire('say-gradient-ov', `Chaque point est une station météo, du sud au nord. À Dapaong, la température`
+    + ` maximale dépasse celle de Lomé de <b>${nf(K.T2.valeur, 1)} °C</b> en moyenne (${K.T2.annee}).`);
 
   tracer('ch-traj', { h: 225 });
   tracer('ch-forest-mini', { h: 235 });

@@ -58,6 +58,25 @@ def _elec_ecart(p):
     return surligner_barre(figure, p.get_int("annee", dn.ANNEE_REFERENCE))
 
 
+def _remontee(figure, etiquette=True):
+    """Ajoute en pointillés la source plus récente, depuis son point le plus bas."""
+    serie = kpi.construire()["F1"]["mise_a_jour"]["serie"]
+    valeurs = dict(zip(serie["y"], serie["v"]))
+    annees = [a for a in serie["y"] if a >= min(valeurs, key=valeurs.get)]
+    fin = annees[-1]
+    figure.add_scatter(
+        x=annees, y=[valeurs[a] for a in annees], mode="lines", showlegend=False,
+        name="Source plus récente",
+        line=dict(color=bio_vis.COULEUR_FORET, width=2, dash="3px,3px"),
+        hovertemplate="%{x}<br>%{y:,.0f} km²<extra>Source plus récente</extra>")
+    figure.update_xaxes(range=[figure.layout.xaxis.range[0], fin + 0.5])
+    if etiquette:
+        figure.add_annotation(x=fin, y=valeurs[fin], yshift=30, xanchor="right", showarrow=False,
+                              text=f"{design.fr(valeurs[fin], 0)} km² en {fin}",
+                              font=dict(size=11, color=design.INK_2))
+    return figure
+
+
 def _carbone_secteurs(p):
     inv, _co2, pop = _carbone()
     secteurs = car_ind.emissions_par_secteur(inv, gaz=p.get("gaz", "total"),
@@ -118,9 +137,10 @@ REGISTRE = {
     "ch-traj": lambda p: ele_vis.fig_fracture(
         _electricite(), cible=False, hauteur=p.get_int("h", 240)
     ).update_layout(margin=dict(l=34, r=24, t=4, b=30)),
-    "ch-forest-mini": lambda p: fig_foret_mini(p.get_int("h", 235)),
+    "ch-forest-mini": lambda p: _remontee(fig_foret_mini(p.get_int("h", 235)), etiquette=False),
     "ch-bio-mini": lambda p: fig_biomasse_mini(p.get_int("h", 235)),
     "ch-map-ov": lambda p: _carte(p),
+    "ch-gradient-ov": lambda p: cli_vis.fig_gradient(_detail("T2"), hauteur=p.get_int("h", 250)),
     "ch-gaz-ov": lambda p: car_vis.fig_composition(
         car_ind.composition_par_gaz(_carbone()[0]), hauteur=p.get_int("h", 250)),
 
@@ -132,9 +152,9 @@ REGISTRE = {
     "ch-bio": lambda p: bio_vis.fig_indicateur(
         _biomasse(), BIO_API.get(p.get("ind", "biomasse"), "biomasse"),
         hauteur=p.get_int("h", 300)),
-    "ch-forest": lambda p: marquer_annee(
+    "ch-forest": lambda p: _remontee(marquer_annee(
         bio_vis.fig_foret(_biomasse(), hauteur=p.get_int("h", 300)),
-        p.get_int("annee", 0) or None, lambda v: design.fr(v, 0) + " km²"),
+        p.get_int("annee", 0) or None, lambda v: design.fr(v, 0) + " km²")),
 
     # --- 03 bilan carbone
     "ch-gaz": lambda p: car_vis.fig_composition(

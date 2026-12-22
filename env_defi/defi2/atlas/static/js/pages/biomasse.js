@@ -107,49 +107,8 @@ function renderBio() {
   const fo = DATA.forest, iAn = fo.y.indexOf(annee);
   const perdu = fo.v[0] - fo.v[iAn];
   dire('say-foret', `En ${annee}, la forêt couvre <b>${nf(fo.v[iAn], 0)} km²</b>, soit`
-    + ` ${nf(perdu, 0)} km² (${nf(perdu / fo.v[0] * 100, 0)} %) de moins qu'en ${fo.y[0]}. ${repriseForet()}`);
-
-  const bounds = [1990, 1995, 2000, 2005, 2010, 2015, 2021];
-  const rows = [];
-  for (let i = 1; i < bounds.length; i++) {
-    const a = DATA.forest.v[DATA.forest.y.indexOf(bounds[i - 1])];
-    const b = DATA.forest.v[DATA.forest.y.indexOf(bounds[i])];
-    const duree = bounds[i] - bounds[i - 1];
-    rows.push({ periode: `${bounds[i - 1]} – ${bounds[i]}`, perte: +(a - b).toFixed(1),
-                duree, rythme: +((a - b) / duree).toFixed(1),
-                contient: annee >= bounds[i - 1] && annee <= bounds[i] });
-  }
-  rows.sort((x, y) => y.perte - x.perte);
-
-  const total = rows.reduce((acc, r) => acc + r.perte, 0);
-  const maxi = Math.max(...rows.map(r => r.perte));
-  $('ch-forestloss').innerHTML = `<table class="tbl"><thead><tr>
-      <th>Période</th><th class="n">Perte</th><th class="n">Rythme</th>
-      <th class="n">Part de la perte</th>
-      <th style="min-width:190px">Poids relatif</th></tr></thead><tbody>` +
-    rows.map(r => {
-      const poids = 100 * r.perte / maxi;
-      // la ou les périodes les plus lourdes portent l'accent, les autres reculent
-      const teinte = poids >= 99.9 ? 'var(--sq5)' : 'var(--sq3)';
-      return `<tr${r.contient ? ' class="ligne-choisie"' : ''}><td class="strong">${r.periode}</td>
-        <td class="n">${nf(r.perte, 0)} km²</td>
-        <td class="n">${nf(r.rythme, 1)} km²/an</td>
-        <td class="n">${nf(100 * r.perte / total, 1)} %</td>
-        <td><div style="display:flex;align-items:center;gap:10px">
-          <span class="minibar-track" style="flex:1;min-width:70px">
-            <span class="minibar" style="width:${poids.toFixed(1)}%;background:${teinte}"></span></span>
-          <span style="font-family:var(--f-mono);font-size:11px;color:var(--ink-3);
-                min-width:36px;text-align:right">${nf(poids, 0)} %</span>
-        </div></td></tr>`;
-    }).join('') + '</tbody></table>' +
-    `<div class="callout" style="margin-top:var(--sp-4)"><b>À savoir pour lire ce tableau.</b>
-     La série forestière est reconstituée entre deux inventaires espacés : elle ne
-     contient que deux pentes, ${K.F3.detail.periodes.map(p =>
-       `${nf(p.km2_par_an, 0)} km²/an de ${p.debut} à ${p.fin}`).join(' puis ')}. Les
-     écarts entre périodes traduisent ce changement de pente, pas une déforestation
-     mesurée année par année.</div>`;
-  dire('say-perte', `Surface de forêt perdue pendant chaque période, de la plus forte perte à la plus`
-    + ` faible. ${repriseForet()}`);
+    + ` ${nf(perdu, 0)} km² (${nf(perdu / fo.v[0] * 100, 0)} %) de moins qu'en ${fo.y[0]}. ${repriseForet()}`
+    + ` La courbe est reconstituée entre deux inventaires : elle ne mesure pas chaque année.`);
 
   tracer('ch-combustibles', { h: 280 });
   dire('say-ch-combustibles', `Ce avec quoi les ménages cuisinent. En ${K.C3.annee},`

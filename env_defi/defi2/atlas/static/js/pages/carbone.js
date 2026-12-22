@@ -24,13 +24,13 @@ function renderCarbone() {
   const tousGaz = g === 'Total';
   $('ttl-gaz').textContent = { Total: 'tous gaz', CO2: 'CO₂ seul', CH4: 'CH₄ seul', N2O: 'N₂O seul' }[g];
 
-  // « Tous gaz » : la carte montre la composition de chaque secteur.
+  // « Tous gaz » : la carte montre le volume de chaque secteur, gaz par gaz.
   // Un gaz précis : elle montre le classement des secteurs pour ce gaz.
   $('ch-gaz').hidden = !tousGaz;
   $('lg-gaz').hidden = !tousGaz;
   $('ch-sect').hidden = tousGaz;
   dire('src-sect', tousGaz
-    ? `Émissions de chaque secteur, découpées par gaz. L'agriculture, les forêts et les terres`
+    ? `Émissions de chaque secteur en Gg, la couleur donnant le gaz. L'agriculture, les forêts et les terres`
       + ` pèsent beaucoup plus que tous les autres secteurs réunis.`
     : `Secteurs classés pour ce seul gaz. Le premier n'est pas le même d'un gaz à l'autre : ${
         Object.values(K.G2.detail.premier_secteur_par_gaz)

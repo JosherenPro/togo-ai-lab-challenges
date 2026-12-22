@@ -116,11 +116,10 @@ def _couper(libelle: str, limite: int = 16) -> str:
 
 
 def fig_composition(compo: pd.DataFrame, hauteur: int | None = None) -> go.Figure:
-    """Barres empilées à 100 %, un liseré de 2 px en couleur de fond entre segments.
+    """Barres empilées en Gg : la longueur est le volume du secteur, la couleur le gaz.
 
-    Le liseré est l'équivalent Plotly de l'intervalle du dashboard : c'est le
-    fond qui sépare, jamais un contour contrasté. Le total en Gg est rappelé
-    sous chaque barre, puisque l'échelle à 100 % l'efface.
+    Des barres à 100 % donnaient à 14 Gg la même longueur qu'à 35 000 Gg. Le
+    total est écrit au bout de chaque barre : les petites ne se voient pas.
     """
     d = design
     secteurs = list(dict.fromkeys(compo["secteur"]))
@@ -132,46 +131,31 @@ def fig_composition(compo: pd.DataFrame, hauteur: int | None = None) -> go.Figur
     fig = go.Figure()
     for gaz in ind.GAZ_COMPOSANTS:
         sub = compo[compo["gaz_cle"] == gaz].set_index("secteur").loc[secteurs]
-        etiquettes = [f"{p:.0f} %".replace(".", ",") if p >= 22 else ""
-                      for p in sub["part_pct"]]
         fig.add_trace(go.Bar(
-            y=[etiquette[s] for s in secteurs], x=sub["part_pct"], orientation="h",
-            name=ind.GAZ[gaz]["libelle"],
-            marker=dict(color=COULEUR_GAZ[gaz], line=dict(color=d.SURFACE, width=2)),
-            text=etiquettes, textposition="inside", insidetextanchor="middle",
-            textfont=dict(family=d.F_MONO, size=11, color="#FFFFFF"),
+            y=[etiquette[s] for s in secteurs], x=sub["valeur_gg"], orientation="h",
+            name=ind.GAZ[gaz]["libelle"], marker=dict(color=COULEUR_GAZ[gaz]),
             customdata=sub[["valeur_gg", "part_pct"]],
             hovertemplate="%{y} · " + ind.GAZ[gaz]["libelle"] +
                           "<br>%{customdata[0]:,.2f} Gg · %{customdata[1]:.1f} %<extra></extra>",
             width=0.42,
         ))
 
-    # total rappelé sous chaque barre : l'échelle à 100 % efface les ordres de grandeur
     totaux = compo.drop_duplicates("secteur").set_index("secteur")["total_secteur_gg"]
-    # l'épaisseur d'une barre suit la hauteur de la figure : un décalage fixe la
-    # chevauchait dès qu'on l'agrandissait. On le recalcule.
-    tracable = max(60, hauteur - 132 - 56)
-    demi_barre = tracable / max(1, len(secteurs)) * 0.42 / 2
-    decalage = -(demi_barre + 11)
     for s in secteurs:
-        # posé à droite, à l'aplomb de la fin de barre : à gauche il tombait sous
-        # le premier segment et s'y perdait
-        fig.add_annotation(x=100, y=etiquette[s], yshift=decalage,
-                           text=f"{fr(totaux[s], 0)} Gg au total",
-                           showarrow=False, xanchor="right",
+        fig.add_annotation(x=totaux[s], y=etiquette[s], text=f"{fr(totaux[s], 0)} Gg",
+                           showarrow=False, xanchor="left", xshift=6,
                            font=dict(family=d.F_MONO, size=10.5, color=d.INK_2))
 
     fig.update_layout(
         height=hauteur, barmode="stack", bargap=0.45,
-        xaxis=dict(visible=False, range=[0, 100]),
+        xaxis=dict(visible=False, range=[0, float(totaux.max()) * 1.3]),
         yaxis=dict(autorange="reversed", showgrid=False,
                    tickfont=dict(family=d.F_TEXTE, size=12.5, color=d.INK_2)),
         margin=dict(l=8, r=32, t=132, b=56),
         legend=dict(y=1.06, traceorder="normal"),
     )
     d.titre(fig, "Composition par gaz",
-            "Barres empilées à 100 % — un intervalle de 2 px en couleur de fond "
-            "sépare les segments, jamais un contour.")
+            "Gg CO₂-équivalent, barres empilées par gaz.")
     d.source(fig, f"Inventaire GES {ind.ANNEE_INVENTAIRE} · CO₂ / CH₄ / N₂O")
     return fig
 
@@ -248,7 +232,7 @@ def _barres(noms: list, valeurs: list, couleurs: list, decimales: int,
 def fig_voisins_co2(pays: list[dict], annee: int, hauteur: int = 420) -> go.Figure:
     """`pays` : `detail["pays"]` du KPI G5. Le Togo seul est soutenu."""
     fig = _barres([p["nom"] for p in pays], [p["valeur"] for p in pays],
-                  [TEINTE_PREMIER if p["iso3"] == "TGO" else TEINTE_AUTRES for p in pays],
+                  [design.S2 if p["iso3"] == "TGO" else design.LINE_2 for p in pays],
                   2, "t", hauteur)
     design.titre(fig, f"CO₂ par habitant · {annee}",
                  "Énergies fossiles et ciment seulement ; le Togo est mis en avant.")

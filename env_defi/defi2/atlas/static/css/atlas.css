@@ -225,6 +225,8 @@ button{font:inherit;color:inherit}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}
 .c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
 .c9{grid-column:span 9}.c12{grid-column:span 12}
+/* vue d'ensemble : la carte tient la colonne de droite, les indicateurs en 2 x 2 à sa gauche */
+@media (min-width:861px){.ov-gauche .c3{grid-column:span 6}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   display:flex;flex-direction:column;min-width:0}
 .panel-head{padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--line);
@@ -383,6 +385,7 @@ table.tbl.tbl-compact th.n{text-align:right}
 code{font-family:var(--f-mono);font-size:12px;background:var(--surface-2);padding:1px 5px;border-radius:2px;color:var(--ink)}
 @media (max-width:1180px){
   .c3,.c4,.c5{grid-column:span 6}.c6,.c7,.c8,.c9{grid-column:span 12}
+  .ov-carte{grid-column:span 12}
   .hero{grid-template-columns:1fr;gap:var(--sp-5)}
 }
 @media (max-width:860px){

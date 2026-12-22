@@ -121,12 +121,6 @@ function renderElec() {
     + ` (<b>${evol(e8.ventes_perdues, ' %')}</b>).`
     + ` ${majTexte(m8.annee, nf(m8.valeur, 1) + ' % des entreprises touchées')}.`);
   tracer('ch-voisins', { h: 280 });
-  tracer('ch-solaire', { h: 300 });
-  const soleil = K.T6.detail.stations, maxi = nf(K.T6.valeur, 2);
-  dire('say-ch-solaire', `Énergie solaire reçue en moyenne par jour sur un mètre carré`
-    + ` (${K.T6.annee}). Plus la barre est longue, plus un panneau solaire peut produire.`
-    + ` En tête : <b>${soleil.filter(s => nf(s.valeur, 2) === maxi).map(s => s.station).join(' et ')}</b>`
-    + ` (${maxi} ${K.T6.unite}).`);
   const pays = K.E9.detail.pays;
   dire('say-ch-voisins', `Part des habitants qui ont l'électricité en ${K.E9.annee}. Le Togo est`
     + ` <b>${pays.findIndex(p => p.iso3 === 'TGO') + 1}e sur ${pays.length}</b> pays comparés.`);
