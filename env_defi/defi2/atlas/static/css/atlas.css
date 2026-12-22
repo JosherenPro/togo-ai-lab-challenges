@@ -1,0 +1,548 @@
+/* Atlas Énergie-Forêt Togo — feuille de style unique.
+   Extraite telle quelle de la maquette : le rendu de l'application est
+   strictement celui validé, aucun style n'est réécrit ici. */
+/* ============================================================
+   ATLAS ÉNERGIE-FORÊT TOGO — système de design
+   Tokens : couleur / typo / espace. Tout le reste s'y réfère.
+   ============================================================ */
+:root{
+  color-scheme: light;
+  /* neutres — biais vert-cyan léger, jamais un gris pur */
+  --paper:#F6F8F7; --surface:#FFFFFF; --surface-2:#F0F4F2; --surface-3:#E9EFEB;
+  --line:#DFE6E1; --line-2:#C6D0C9; --grid:#EBF0ED;
+  --ink:#0F1A16; --ink-2:#4A554F; --ink-3:#66716B;
+  /* accent d'interface — jamais utilisé comme couleur de série */
+  --accent:#0B4A3F; --accent-2:#10695A; --accent-soft:#E3EDE9;
+  /* séries catégorielles (ordre fixe, validé CVD) */
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  /* rampe séquentielle (magnitude) */
+  --sq1:#cde2fb; --sq2:#9ec5f4; --sq3:#6da7ec; --sq4:#3987e5; --sq5:#256abf; --sq6:#184f95; --sq7:#0d366b;
+  /* rampe divergente (anomalie) */
+  --dc3:#1c5cab; --dc2:#6da7ec; --dc1:#cde2fb; --d0:#EFF1EF;
+  --dw1:#F9D8D2; --dw2:#E58C82; --dw3:#C6362F;
+  /* statut — réservé, jamais réutilisé en série */
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  --good-bg:#E8F5E8; --warn-bg:#FDF3DE; --serious-bg:#FBEBE3; --crit-bg:#FAE7E7;
+  --warn-ink:#8A6008;
+  /* typographie */
+  --f-display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --f-body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+  /* espace */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  --rail:252px; --radius:3px;
+  --on-accent:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0D1012; --surface:#12161A; --surface-2:#181D21; --surface-3:#20262A;
+    --line:#242B30; --line-2:#394248; --grid:#1D2328;
+    --ink:#F1F4F2; --ink-2:#AFB9B4; --ink-3:#7E8A85;
+    --accent:#3FBE9E; --accent-2:#5FD3B5; --accent-soft:#14332C;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --sq1:#16304f; --sq2:#1c4472; --sq3:#256abf; --sq4:#3987e5; --sq5:#5598e7; --sq6:#86b6ef; --sq7:#cde2fb;
+    --dc3:#86b6ef; --dc2:#3987e5; --dc1:#1c4472; --d0:#2A3035;
+    --dw1:#4E2622; --dw2:#B4453C; --dw3:#E58C82;
+    --good-bg:#102A12; --warn-bg:#2E2612; --serious-bg:#2E1E16; --crit-bg:#2E1414;
+    --warn-ink:#fab219;
+    --on-accent:#08110E;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0D1012; --surface:#12161A; --surface-2:#181D21; --surface-3:#20262A;
+  --line:#242B30; --line-2:#394248; --grid:#1D2328;
+  --ink:#F1F4F2; --ink-2:#AFB9B4; --ink-3:#7E8A85;
+  --accent:#3FBE9E; --accent-2:#5FD3B5; --accent-soft:#14332C;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  --sq1:#16304f; --sq2:#1c4472; --sq3:#256abf; --sq4:#3987e5; --sq5:#5598e7; --sq6:#86b6ef; --sq7:#cde2fb;
+  --dc3:#86b6ef; --dc2:#3987e5; --dc1:#1c4472; --d0:#2A3035;
+  --dw1:#4E2622; --dw2:#B4453C; --dw3:#E58C82;
+  --good-bg:#102A12; --warn-bg:#2E2612; --serious-bg:#2E1E16; --crit-bg:#2E1414;
+  --warn-ink:#fab219;
+  --on-accent:#08110E;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--f-body);font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:2px}
+
+/* ---------- ossature ---------- */
+.app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100vh}
+.rail{border-right:1px solid var(--line);background:var(--surface);
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{padding:var(--sp-5) var(--sp-5) var(--sp-4);border-bottom:1px solid var(--line)}
+.brand-mark{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-name{font-family:var(--f-display);font-weight:700;font-size:14px;
+  letter-spacing:-0.025em;line-height:1.15;white-space:nowrap}
+.brand-sub{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.nav{padding:var(--sp-3) 0;display:flex;flex-direction:column;gap:1px;flex:1}
+.nav-group{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);padding:var(--sp-4) var(--sp-5) var(--sp-2)}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px var(--sp-5);background:none;border:0;cursor:pointer;
+  border-left:2px solid transparent;color:var(--ink-2);transition:background .12s,color .12s}
+.nav-item .idx{display:flex;align-items:center;justify-content:center;
+  width:18px;height:18px;flex-shrink:0;color:var(--ink-3);transition:color .12s}
+.nav-item .idx svg{display:block}
+.nav-item:hover .idx{color:var(--ink-2)}
+.nav-item .lbl{font-size:13.5px;font-weight:500}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item[aria-current="page"]{background:var(--accent-soft);border-left-color:var(--accent);color:var(--ink)}
+.nav-item[aria-current="page"] .idx{color:var(--accent)}
+/* une recommandation = un raisonnement à gauche, ses chiffres à droite.
+   Les chiffres ne décorent pas : ils rendent la recommandation vérifiable. */
+.reco{display:grid;grid-template-columns:1fr minmax(0,400px);gap:var(--sp-5);
+  padding:var(--sp-5) 0;border-top:1px solid var(--line)}
+.reco:first-child{border-top:0;padding-top:2px}
+.reco-tete{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex-wrap:wrap}
+.reco-rang{display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;background:var(--accent-soft);
+  color:var(--accent);font-family:var(--f-mono);font-size:11px;font-weight:600;flex-shrink:0}
+.reco-titre{font-size:14.5px;font-weight:600;color:var(--ink)}
+.reco-dom{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);
+  border-radius:3px;padding:2px 6px}
+.reco p{font-size:13px;line-height:1.58;color:var(--ink-2);margin:0 0 7px}
+.reco p:last-child{margin-bottom:0}
+.reco p b{color:var(--ink)}
+.reco-preuve{border-left:2px solid var(--line-2);padding-left:var(--sp-4);
+  display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp-4);align-content:start}
+.reco-preuve div{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);padding:4px 0}
+.reco-preuve div b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:1px}
+@media (max-width:1180px){
+  .reco{grid-template-columns:1fr;gap:var(--sp-4)}
+  .reco-preuve{border-left:0;border-top:1px solid var(--line);padding:var(--sp-3) 0 0;
+    display:flex;gap:var(--sp-5);flex-wrap:wrap}
+}
+.rail-foot{padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);
+  font-family:var(--f-mono);font-size:10px;color:var(--ink-3);line-height:1.7}
+
+/* ---------- rail repliable ---------- */
+.rail-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.rail-toggle{flex-shrink:0;width:26px;height:26px;display:grid;place-items:center;
+  background:none;border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--ink-3);cursor:pointer;transition:border-color .12s,color .12s,background .12s}
+.rail-toggle:hover{border-color:var(--ink-3);color:var(--ink);background:var(--surface-2)}
+.rail-toggle svg{transition:transform .18s ease}
+.rail-tools{padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:4px}
+.rail-btn{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;
+  background:none;border:0;border-radius:var(--radius);cursor:pointer;
+  color:var(--ink-2);font-size:13px;text-align:left;transition:background .12s,color .12s}
+.rail-btn:hover{background:var(--surface-2);color:var(--ink)}
+.rail-btn .ico{flex-shrink:0;width:18px;height:18px;display:grid;place-items:center;color:var(--ink-3)}
+.rail-btn:hover .ico{color:var(--accent-2)}
+.rail-btn .ico .moon{display:block}
+.rail-btn .ico .sun{display:none}
+.is-dark .rail-btn .ico .moon{display:none}
+.is-dark .rail-btn .ico .sun{display:block}
+
+.app.is-folded{--rail:66px}
+.is-folded .brand{padding-left:0;padding-right:0}
+.is-folded .rail-head{flex-direction:column;align-items:center;gap:12px}
+.is-folded .brand-text,
+.is-folded .nav-group,
+.is-folded .nav-item .lbl,
+.is-folded .rail-foot,
+.is-folded .rail-btn .txt{display:none}
+.is-folded .rail-toggle svg{transform:rotate(180deg)}
+.is-folded .nav-item{justify-content:center;padding-left:0;padding-right:0;border-left-width:2px}
+.is-folded .nav-item .idx{width:18px}
+.is-folded .rail-tools{padding:var(--sp-3) 0;align-items:center}
+.is-folded .rail-btn{justify-content:center;padding:8px 0}
+.is-folded .nav{padding-top:var(--sp-4)}
+
+.main{min-width:0;display:flex;flex-direction:column}
+
+/* ---------- en-tête ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--surface);
+  border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+/* bloc institutionnel : le texte se lit de droite à gauche vers les emblèmes */
+.topbar-inst{display:flex;align-items:center;gap:var(--sp-3);flex-shrink:0}
+.topbar-inst .txt{display:flex;flex-direction:column;gap:3px;text-align:right}
+.topbar-inst .inst{font-size:12.5px;font-weight:600;color:var(--ink);
+  letter-spacing:-0.005em;white-space:nowrap}
+.topbar-inst .prog{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.topbar-inst .armes{flex-shrink:0;display:block}
+
+.topbar-main{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:var(--sp-6);padding:var(--sp-5) var(--sp-6) var(--sp-4)}
+.eyebrow{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.topbar h1{font-size:24px;margin-top:5px;letter-spacing:-0.02em}
+.topbar .sub{color:var(--ink-2);font-size:13px;margin-top:5px;max-width:62ch}
+
+/* ---------- filtres ---------- */
+.filterbar{position:sticky;top:0;z-index:20;background:var(--surface-2);
+  border-bottom:1px solid var(--line);padding:var(--sp-3) var(--sp-6);
+  display:flex;align-items:flex-end;gap:var(--sp-5);flex-wrap:wrap}
+/* `display:flex` l'emporterait sur l'attribut `hidden` : on le neutralise */
+.filterbar[hidden]{display:none}
+.fgroup{display:flex;flex-direction:column;gap:5px;min-width:0}
+.flabel{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fs{appearance:none;background-color:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:6px 26px 6px 10px;font-size:13px;font-family:var(--f-body);color:var(--ink);cursor:pointer;min-width:112px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.fs:hover{border-color:var(--ink-3)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}
+.seg button{padding:6px 12px;background:none;border:0;border-right:1px solid var(--line);cursor:pointer;
+  font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-2);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:500}
+.chips{display:flex;gap:5px;flex-wrap:wrap;max-width:560px}
+.chip{padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);
+  font-size:12px;cursor:pointer;color:var(--ink-2);white-space:nowrap}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:500}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--ink-2);
+  background:none;border:0;padding:0}
+.switch .track{width:32px;height:18px;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-2);
+  position:relative;transition:background .15s;flex-shrink:0}
+.switch .knob{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ink-3);transition:transform .15s,background .15s}
+.switch[aria-pressed="true"] .track{background:var(--accent);border-color:var(--accent)}
+.switch[aria-pressed="true"] .knob{transform:translateX(14px);background:var(--on-accent)}
+.fspacer{flex:1;min-width:8px}
+.fmeta{display:flex;align-items:center;gap:var(--sp-3);font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3)}
+.tbtn{background:none;border:1px solid var(--line-2);border-radius:var(--radius);padding:6px 10px;
+  font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--ink-3);color:var(--ink);background:var(--surface)}
+
+/* ---------- grille & panneaux ---------- */
+.page{padding:var(--sp-5) var(--sp-6) var(--sp-7);display:none}
+.page.is-active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-4)}
+.grid > div > .panel,.grid > div > .kpi{height:100%}
+.grid-fill{height:100%;grid-auto-rows:1fr}
+.grid-fill > div > .kpi{height:100%}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}
+.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.c9{grid-column:span 9}.c12{grid-column:span 12}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  display:flex;flex-direction:column;min-width:0}
+.panel-head{padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-3)}
+.panel-title{font-size:14.5px;font-weight:600;font-family:var(--f-display);display:flex;align-items:center}
+/* aide contextuelle : posée avant le titre, accessible au survol et au clavier.
+   La bulle est retirée du flux tant qu'elle est fermée — laissée en
+   `visibility:hidden` elle allongeait la zone défilable et faisait apparaître
+   une barre horizontale sur toute la page. */
+.aide{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+  margin-right:8px;border:1px solid var(--line-2);border-radius:50%;background:none;padding:0;
+  font-family:var(--f-mono);font-size:10px;line-height:1;color:var(--ink-3);
+  cursor:help;vertical-align:1px;position:relative;flex-shrink:0;
+  transition:border-color .12s,color .12s,background .12s}
+.aide:hover,.aide:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.aide-bulle{display:none;position:absolute;top:calc(100% + 9px);left:-9px;z-index:40;width:296px;
+  background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);
+  box-shadow:0 8px 24px rgba(6,20,15,.14);padding:12px 14px;
+  font-family:var(--f-body);font-size:12.5px;font-weight:400;line-height:1.55;
+  color:var(--ink-2);text-align:left;text-transform:none;letter-spacing:0;
+  white-space:normal;cursor:default}
+.aide-bulle b{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;margin:10px 0 3px}
+.aide-bulle b:first-child{margin-top:0}
+.aide:hover .aide-bulle,.aide:focus-visible .aide-bulle{display:block}
+.panel-head{position:relative}
+.panel-note{font-size:12px;color:var(--ink-3);margin-top:3px;max-width:70ch}
+/* contrôle posé dans l'en-tête d'un panneau, aligné sur le titre */
+.panel-sel{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.panel-sel .flabel{margin:0}
+.panel-sel .fs{min-width:88px;padding-top:5px;padding-bottom:5px}
+/* la sélection est un état d'interface : elle porte l'accent, jamais une
+   couleur de série — sinon l'année choisie passerait pour une catégorie */
+.mark{stroke:var(--accent);stroke-width:1.5}
+.mark-txt{font-family:var(--f-mono);font-size:10px;fill:var(--accent);font-weight:500}
+.panel-body{padding:var(--sp-4);flex:1;min-width:0}
+/* deux figures dans une même carte : la seconde s'annonce par un intertitre */
+.sous-titre{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);margin:var(--sp-4) 0 var(--sp-2);
+  padding-top:var(--sp-3);border-top:1px solid var(--line)}
+.note-fig{font-size:11.5px;color:var(--ink-3);margin-top:var(--sp-2)}
+.src{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.05em;color:var(--ink-3);
+  padding:var(--sp-2) var(--sp-4) var(--sp-3);border-top:1px solid var(--line)}
+/* ---------- chiffres ---------- */
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4);
+  display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;position:relative;overflow:hidden}
+/* l'icône rappelle de quoi parle la carte sans concurrencer le chiffre :
+   trait fin, teinte de filet, posée dans l'angle libre */
+.kpi{overflow:visible}
+.kpi-maj{position:relative;font-size:11px;font-family:var(--f-mono);color:var(--ink-3);line-height:1.5}
+.kpi-maj .aide{margin-right:6px}
+.reglages{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-bottom:var(--sp-4);font-size:12.5px}
+.reglages label{display:flex;flex-direction:column;gap:6px;min-width:220px}
+.liste{margin:0;padding-left:18px;font-size:13px;line-height:1.9}
+.liste a{color:var(--accent)}
+.kpi-ico{position:absolute;right:14px;bottom:12px;color:var(--line-2);pointer-events:none}
+/* variante posée en haut à droite, quand la carte n'a pas d'angle bas libre */
+.kpi-ico.haut{top:12px;bottom:auto}
+/* le libellé réserve la gouttière de l'icône : il passe à la ligne au lieu de courir dessous */
+.kpi-ico.haut ~ .kpi-label{padding-right:36px}
+.kpi-ico svg{display:block}
+.kpi-label{font-size:12.5px;color:var(--ink-2);line-height:1.35}
+.kpi-val{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1;letter-spacing:-0.02em}
+.kpi-unit{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);margin-left:5px;font-weight:400;letter-spacing:0}
+.kpi-delta{display:flex;align-items:center;gap:5px;font-size:11px;
+  font-family:var(--f-mono);color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-delta .dot{flex-shrink:0}
+.kpi-delta .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hero{grid-column:span 12;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--sp-5);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-6);align-items:center}
+.hero-val{font-family:var(--f-display);font-weight:700;font-size:62px;line-height:.95;letter-spacing:-0.035em}
+.hero-val .u{font-size:26px;font-weight:600;color:var(--ink-2);letter-spacing:-0.02em;margin-left:8px}
+.hero-say{font-size:15.5px;color:var(--ink-2);margin-top:var(--sp-3);max-width:46ch}
+.hero-say b{color:var(--ink);font-weight:600}
+
+/* ---------- listes de signaux ---------- */
+.signals{display:flex;flex-direction:column}
+.signal{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:var(--sp-4);align-items:start;
+  padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+.signal:last-child{border-bottom:0}
+.sev{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:2px;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sev svg{flex-shrink:0}
+.sev-crit{background:var(--crit-bg);color:var(--crit)}
+.sev-ser{background:var(--serious-bg);color:var(--serious)}
+.sev-warn{background:var(--warn-bg);color:var(--warn-ink)}
+.sev-good{background:var(--good-bg);color:var(--good)}
+.signal .txt{font-size:13.5px;color:var(--ink-2)}
+.signal .txt b{color:var(--ink);font-weight:600}
+.signal .num{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{text-align:left;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:400;padding:0 var(--sp-3) var(--sp-2) 0;border-bottom:1px solid var(--line-2);white-space:nowrap}
+table.tbl td{padding:8px var(--sp-3) 8px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl .n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+table.tbl .strong{color:var(--ink);font-weight:600}
+table.tbl tr.ligne-choisie td{background:var(--accent-soft);color:var(--ink)}
+table.tbl tr.ligne-choisie td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+table.tbl.tbl-compact th{white-space:normal;line-height:1.35;padding-right:8px;vertical-align:bottom}
+table.tbl.tbl-compact td{padding-right:8px;font-size:12.5px}
+table.tbl.tbl-compact .n{font-size:12px}
+table.tbl.tbl-compact td.n{white-space:nowrap}
+table.tbl.tbl-compact th:last-child,
+table.tbl.tbl-compact td:last-child{padding-left:14px}
+table.tbl.tbl-compact th.n{text-align:right}
+.minibar{height:6px;border-radius:1px;background:var(--sq4);display:block}
+.minibar-track{background:var(--surface-3);height:6px;border-radius:1px;min-width:56px}
+/* pagineur : deux flèches et un compteur, rien de plus — le tableau reste le sujet */
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  margin-top:var(--sp-4);font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
+.pager button{display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border:1px solid var(--line-2);border-radius:4px;
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:background .12s,color .12s}
+.pager button:hover:not(:disabled){background:var(--surface-2);color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+
+/* ---------- graphiques ---------- */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--grid);stroke-width:1;shape-rendering:crispEdges}
+.axl{stroke:var(--line-2);stroke-width:1;shape-rendering:crispEdges}
+.tk{font-family:var(--f-mono);font-size:10px;fill:var(--ink-3)}
+.tk-b{font-family:var(--f-body);font-size:11px;fill:var(--ink-2)}
+.tk-v{font-family:var(--f-mono);font-size:11px;fill:var(--ink);font-weight:500}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ring{stroke:var(--surface);stroke-width:2}
+.st1{stroke:var(--s1)}.st2{stroke:var(--s2)}.st3{stroke:var(--s3)}.st4{stroke:var(--s4)}
+.fl1{fill:var(--s1)}.fl2{fill:var(--s2)}.fl3{fill:var(--s3)}.fl4{fill:var(--s4)}
+.ref{fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:2 4;opacity:.7}
+.hitcol{fill:transparent;cursor:crosshair}
+.crosshair{stroke:var(--ink-3);stroke-width:1;opacity:0}
+.legend{display:flex;flex-wrap:wrap;gap:var(--sp-4);padding-bottom:var(--sp-3)}
+.legend[hidden]{display:none}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
+.lg .key{width:14px;height:3px;border-radius:2px;flex-shrink:0}
+.lg .keydot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-100%);
+  background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(6,20,15,.10);z-index:5;white-space:nowrap;transition:opacity .1s}
+.tip.below{transform:translate(-50%,0)}
+.tip .th{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.tip .tr{display:flex;align-items:center;gap:7px;line-height:1.6}
+.tip .tr .k{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.tip .tr .v{margin-left:auto;padding-left:14px;font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.hint{font-size:12px;color:var(--ink-3);margin-top:var(--sp-3)}
+
+/* ---------- annexe design system ---------- */
+.callout{border-left:2px solid var(--accent);background:var(--accent-soft);padding:var(--sp-3) var(--sp-4);
+  border-radius:0 var(--radius) var(--radius) 0;font-size:13px;color:var(--ink-2)}
+.callout b{color:var(--ink)}
+code{font-family:var(--f-mono);font-size:12px;background:var(--surface-2);padding:1px 5px;border-radius:2px;color:var(--ink)}
+@media (max-width:1180px){
+  .c3,.c4,.c5{grid-column:span 6}.c6,.c7,.c8,.c9{grid-column:span 12}
+  .hero{grid-template-columns:1fr;gap:var(--sp-5)}
+}
+@media (max-width:860px){
+  /* sous cette largeur le rail passe en barre horizontale : le pli n'a plus de sens */
+  .app,.app.is-folded{grid-template-columns:1fr;--rail:auto}
+  .rail{position:static;height:auto}
+  .rail-toggle{display:none}
+  .is-folded .brand-text,.is-folded .nav-item .lbl,.is-folded .rail-btn .txt{display:block}
+  .nav,.is-folded .nav{flex-direction:row;overflow-x:auto;padding:var(--sp-2)}
+  .nav-group{display:none}
+  .nav-item,.is-folded .nav-item{border-left:0;border-bottom:2px solid transparent;
+    white-space:nowrap;padding:9px var(--sp-3);justify-content:flex-start}
+  .nav-item[aria-current="page"]{border-left:0;border-bottom-color:var(--accent)}
+  .rail-tools,.is-folded .rail-tools{padding:var(--sp-2) var(--sp-4);align-items:flex-start}
+  .rail-btn,.is-folded .rail-btn{width:auto;justify-content:flex-start;padding:8px 10px}
+  .rail-foot{display:none}
+  .c3,.c4,.c5,.c6,.c7,.c8,.c9{grid-column:span 12}
+  .page,.topbar-main,.filterbar{padding-left:var(--sp-4);padding-right:var(--sp-4)}
+  .topbar-inst .txt{display:none}
+  .topbar-main{gap:var(--sp-3)}
+  .topbar h1{font-size:20px}
+  .hero-val{font-size:46px}
+  .signal{grid-template-columns:minmax(0,1fr)}
+}
+/* ===========================================================================
+   Téléphones et petites tablettes
+   Trois causes de débordement, trois corrections. Aucune ne touche au design
+   au-dessus de ces largeurs.
+   =========================================================================== */
+
+/* 1. Un enfant de grille refuse par défaut de descendre sous la largeur de son
+      contenu. Sans `min-width:0`, un tableau large pousse toute la page au lieu
+      de défiler dans son propre cadre. */
+.grid > *,.panel,.panel-body,.hero{min-width:0}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Une figure en cours de chargement s'efface au lieu de sauter : le cadre garde
+   sa hauteur, seule l'opacité bouge. */
+/* Deux panneaux d'une meme rangee ont la hauteur du plus haut. Sans cette
+   chaine flexible, le plus court garde son graphique a hauteur fixe et laisse
+   une bande vide en dessous ; avec elle, le graphique occupe la place libre. */
+/* Renvoi vers l'axe que la carte résume. Discret par défaut, il ne doit pas
+   concurrencer le titre ; la flèche avance au survol pour signaler le départ. */
+.voir-plus{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+  padding:5px 9px;border:1px solid var(--line-2);border-radius:var(--radius);
+  background:var(--surface);color:var(--ink-3);cursor:pointer;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  transition:color .12s,border-color .12s,background .12s}
+.voir-plus:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.voir-plus:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.voir-plus svg{transition:transform .12s}
+.voir-plus:hover svg{transform:translateX(2px)}
+
+/* ---------- agrandissement d'une carte ----------
+   Une figure dense — la matrice climatique, la carte, un tableau de dix
+   colonnes — reste à l'étroit dans une grille à douze colonnes. Le bouton la
+   déplie sur toute la fenêtre, le temps de la lire. */
+/* ---------- attente de chargement ----------
+   Posé sur la zone de contenu et non sur la fenêtre : la barre latérale reste
+   utilisable, on peut changer d'avis pendant le chargement. */
+.attente{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:var(--sp-4);
+  background:var(--paper);opacity:0;pointer-events:none;transition:opacity .18s}
+.attente.visible{opacity:.97;pointer-events:auto}
+.attente .rouet{width:34px;height:34px;border-radius:50%;
+  border:2.5px solid var(--line);border-top-color:var(--accent);
+  animation:rotation .8s linear infinite}
+.attente .dit{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3)}
+@keyframes rotation{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  /* sans rotation, le rouet respire : l'attente doit rester visible */
+  .attente .rouet{animation:pulsation 1.4s ease-in-out infinite}
+  @keyframes pulsation{0%,100%{opacity:.35}50%{opacity:1}}
+}
+
+/* ---------- badge de méthode ----------
+   Le lecteur doit pouvoir vérifier un classement avant de s'en servir. Le badge
+   porte donc le calcul, et bat doucement tant qu'on ne l'a pas ouvert : c'est
+   la seule chose de la page qui bouge, elle se remarque sans gêner. */
+.badge-methode{position:relative;border:1px solid currentColor;cursor:help;
+  font:inherit;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.09em;
+  text-transform:uppercase}
+.badge-methode .aide-bulle{width:330px;left:auto;right:-4px;text-align:left;
+  text-transform:none;letter-spacing:0;font-family:var(--f-body)}
+.badge-methode:hover .aide-bulle,
+.badge-methode:focus-visible .aide-bulle{display:block}
+.badge-methode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@keyframes battement{
+  0%,100%{box-shadow:0 0 0 0 rgba(250,178,25,.55)}
+  70%{box-shadow:0 0 0 7px rgba(250,178,25,0)}
+}
+/* le battement ne dure que le temps d'être vu, et s'arrête dès qu'on ouvre la
+   bulle : une animation perpétuelle devient du bruit */
+.page.is-active .badge-methode:not(.vu){animation:battement 1.9s ease-out infinite}
+.badge-methode:hover,.badge-methode.vu{animation:none}
+@media (prefers-reduced-motion:reduce){.badge-methode{animation:none!important}}
+
+.panel{display:flex;flex-direction:column;position:relative}
+.agrandir{position:absolute;right:10px;bottom:10px;z-index:5;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;padding:0;border:1px solid var(--line-2);
+  border-radius:var(--radius);background:var(--surface);color:var(--ink-3);
+  cursor:pointer;opacity:0;transition:opacity .14s,color .12s,border-color .12s}
+.panel:hover .agrandir,.agrandir:focus-visible{opacity:1}
+.agrandir:hover{color:var(--accent);border-color:var(--accent)}
+.agrandir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* La carte dépliée sort du flux : la grille garderait sinon un trou de sa
+   taille, et les autres cartes sauteraient. */
+.panel.agrandi{position:fixed;inset:clamp(16px,3.5vh,40px) clamp(16px,3vw,56px);
+  z-index:70;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.24)}
+/* dépliée, la carte défile : un bouton en position absolue partirait avec le
+   contenu. Fixé à la fenêtre, il reste sous la main. */
+.panel.agrandi .agrandir{opacity:1;position:fixed;right:28px;bottom:28px;
+  width:34px;height:34px;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.voile{position:fixed;inset:0;z-index:60;background:rgba(9,14,12,.42);
+  backdrop-filter:blur(1.5px)}
+.voile[hidden]{display:none}
+body.fige{overflow:hidden}
+.panel-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.panel-body > .chart{flex:1 1 auto;min-height:0}
+.chart{transition:opacity .18s}
+.chart.chargement{opacity:.45}
+.fig-erreur{padding:var(--sp-5);font-size:13px;color:var(--ink-3);text-align:center}
+
+@media (max-width:640px){
+  /* 2. L'en-tête de carte s'empile. Le contrôle segmenté ne sait pas rétrécir :
+        placé à côté du titre, il sortait de l'écran au lieu de passer dessous. */
+  .panel-head{flex-direction:column;align-items:stretch;gap:var(--sp-3)}
+  .panel-sel{flex-wrap:wrap;justify-content:flex-start;max-width:100%}
+  .seg{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .seg button{white-space:nowrap;flex-shrink:0}
+  .panel-sel .fs{min-width:0;flex:1 1 140px}
+
+  /* 3. La bulle d'aide était plus large que l'écran. Elle se cale désormais sur
+        la largeur disponible. */
+  .aide-bulle{width:min(280px,calc(100vw - 40px));left:0}
+
+  /* Densité : sur un écran étroit, l'espace vaut plus que le confort typographique */
+  .page{padding-top:var(--sp-4);padding-bottom:var(--sp-5)}
+  .grid{gap:var(--sp-4)}
+  .kpi-val{font-size:26px}
+  .hero-val{font-size:38px}
+  .topbar h1{font-size:18px}
+  .topbar-inst .armes{width:34px;height:47px}
+  .panel-title{font-size:13.5px;align-items:flex-start}
+  .reco{grid-template-columns:1fr;padding:var(--sp-4) 0}
+  .reco-preuve{display:grid}
+  .pager{justify-content:space-between}
+  .filterbar{gap:var(--sp-3)}
+}
+
+@media (max-width:400px){
+  /* Deux indicateurs par ligne restent lisibles ; trois ne le sont plus. */
+  .kpi{padding:var(--sp-3)}
+  .kpi-val{font-size:23px}
+  .kpi-ico.haut{display:none}          /* la place manque, le libellé prime */
+  .page,.topbar-main,.filterbar{padding-left:var(--sp-3);padding-right:var(--sp-3)}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -1,0 +1,211 @@
+iso3,pays,annee,co2_par_habitant
+BEN,Bénin,1990,0.110
+BEN,Bénin,1991,0.114
+BEN,Bénin,1992,0.119
+BEN,Bénin,1993,0.137
+BEN,Bénin,1994,0.150
+BEN,Bénin,1995,0.154
+BEN,Bénin,1996,0.185
+BEN,Bénin,1997,0.186
+BEN,Bénin,1998,0.164
+BEN,Bénin,1999,0.209
+BEN,Bénin,2000,0.204
+BEN,Bénin,2001,0.227
+BEN,Bénin,2002,0.275
+BEN,Bénin,2003,0.303
+BEN,Bénin,2004,0.318
+BEN,Bénin,2005,0.295
+BEN,Bénin,2006,0.385
+BEN,Bénin,2007,0.439
+BEN,Bénin,2008,0.425
+BEN,Bénin,2009,0.444
+BEN,Bénin,2010,0.478
+BEN,Bénin,2011,0.444
+BEN,Bénin,2012,0.423
+BEN,Bénin,2013,0.426
+BEN,Bénin,2014,0.433
+BEN,Bénin,2015,0.468
+BEN,Bénin,2016,0.454
+BEN,Bénin,2017,0.461
+BEN,Bénin,2018,0.458
+BEN,Bénin,2019,0.414
+BEN,Bénin,2020,0.424
+BEN,Bénin,2021,0.433
+BEN,Bénin,2022,0.443
+BEN,Bénin,2023,0.420
+BEN,Bénin,2024,0.419
+BFA,Burkina Faso,1990,0.065
+BFA,Burkina Faso,1991,0.068
+BFA,Burkina Faso,1992,0.066
+BFA,Burkina Faso,1993,0.064
+BFA,Burkina Faso,1994,0.065
+BFA,Burkina Faso,1995,0.064
+BFA,Burkina Faso,1996,0.068
+BFA,Burkina Faso,1997,0.070
+BFA,Burkina Faso,1998,0.075
+BFA,Burkina Faso,1999,0.090
+BFA,Burkina Faso,2000,0.078
+BFA,Burkina Faso,2001,0.087
+BFA,Burkina Faso,2002,0.084
+BFA,Burkina Faso,2003,0.091
+BFA,Burkina Faso,2004,0.082
+BFA,Burkina Faso,2005,0.079
+BFA,Burkina Faso,2006,0.085
+BFA,Burkina Faso,2007,0.109
+BFA,Burkina Faso,2008,0.119
+BFA,Burkina Faso,2009,0.117
+BFA,Burkina Faso,2010,0.123
+BFA,Burkina Faso,2011,0.129
+BFA,Burkina Faso,2012,0.152
+BFA,Burkina Faso,2013,0.159
+BFA,Burkina Faso,2014,0.157
+BFA,Burkina Faso,2015,0.199
+BFA,Burkina Faso,2016,0.206
+BFA,Burkina Faso,2017,0.232
+BFA,Burkina Faso,2018,0.256
+BFA,Burkina Faso,2019,0.268
+BFA,Burkina Faso,2020,0.262
+BFA,Burkina Faso,2021,0.288
+BFA,Burkina Faso,2022,0.291
+BFA,Burkina Faso,2023,0.274
+BFA,Burkina Faso,2024,0.276
+CIV,Côte d'Ivoire,1990,0.392
+CIV,Côte d'Ivoire,1991,0.340
+CIV,Côte d'Ivoire,1992,0.291
+CIV,Côte d'Ivoire,1993,0.371
+CIV,Côte d'Ivoire,1994,0.289
+CIV,Côte d'Ivoire,1995,0.419
+CIV,Côte d'Ivoire,1996,0.487
+CIV,Côte d'Ivoire,1997,0.449
+CIV,Côte d'Ivoire,1998,0.405
+CIV,Côte d'Ivoire,1999,0.354
+CIV,Côte d'Ivoire,2000,0.375
+CIV,Côte d'Ivoire,2001,0.421
+CIV,Côte d'Ivoire,2002,0.399
+CIV,Côte d'Ivoire,2003,0.277
+CIV,Côte d'Ivoire,2004,0.377
+CIV,Côte d'Ivoire,2005,0.377
+CIV,Côte d'Ivoire,2006,0.335
+CIV,Côte d'Ivoire,2007,0.316
+CIV,Côte d'Ivoire,2008,0.312
+CIV,Côte d'Ivoire,2009,0.257
+CIV,Côte d'Ivoire,2010,0.277
+CIV,Côte d'Ivoire,2011,0.284
+CIV,Côte d'Ivoire,2012,0.364
+CIV,Côte d'Ivoire,2013,0.404
+CIV,Côte d'Ivoire,2014,0.404
+CIV,Côte d'Ivoire,2015,0.378
+CIV,Côte d'Ivoire,2016,0.461
+CIV,Côte d'Ivoire,2017,0.449
+CIV,Côte d'Ivoire,2018,0.379
+CIV,Côte d'Ivoire,2019,0.374
+CIV,Côte d'Ivoire,2020,0.381
+CIV,Côte d'Ivoire,2021,0.461
+CIV,Côte d'Ivoire,2022,0.477
+CIV,Côte d'Ivoire,2023,0.451
+CIV,Côte d'Ivoire,2024,0.464
+GHA,Ghana,1990,0.228
+GHA,Ghana,1991,0.247
+GHA,Ghana,1992,0.200
+GHA,Ghana,1993,0.230
+GHA,Ghana,1994,0.267
+GHA,Ghana,1995,0.266
+GHA,Ghana,1996,0.273
+GHA,Ghana,1997,0.302
+GHA,Ghana,1998,0.299
+GHA,Ghana,1999,0.293
+GHA,Ghana,2000,0.271
+GHA,Ghana,2001,0.296
+GHA,Ghana,2002,0.313
+GHA,Ghana,2003,0.314
+GHA,Ghana,2004,0.295
+GHA,Ghana,2005,0.272
+GHA,Ghana,2006,0.370
+GHA,Ghana,2007,0.380
+GHA,Ghana,2008,0.343
+GHA,Ghana,2009,0.276
+GHA,Ghana,2010,0.351
+GHA,Ghana,2011,0.396
+GHA,Ghana,2012,0.473
+GHA,Ghana,2013,0.460
+GHA,Ghana,2014,0.473
+GHA,Ghana,2015,0.508
+GHA,Ghana,2016,0.474
+GHA,Ghana,2017,0.414
+GHA,Ghana,2018,0.496
+GHA,Ghana,2019,0.525
+GHA,Ghana,2020,0.601
+GHA,Ghana,2021,0.632
+GHA,Ghana,2022,0.626
+GHA,Ghana,2023,0.596
+GHA,Ghana,2024,0.611
+SEN,Sénégal,1990,0.380
+SEN,Sénégal,1991,0.391
+SEN,Sénégal,1992,0.388
+SEN,Sénégal,1993,0.391
+SEN,Sénégal,1994,0.422
+SEN,Sénégal,1995,0.338
+SEN,Sénégal,1996,0.358
+SEN,Sénégal,1997,0.343
+SEN,Sénégal,1998,0.351
+SEN,Sénégal,1999,0.370
+SEN,Sénégal,2000,0.391
+SEN,Sénégal,2001,0.417
+SEN,Sénégal,2002,0.424
+SEN,Sénégal,2003,0.460
+SEN,Sénégal,2004,0.477
+SEN,Sénégal,2005,0.493
+SEN,Sénégal,2006,0.385
+SEN,Sénégal,2007,0.441
+SEN,Sénégal,2008,0.393
+SEN,Sénégal,2009,0.426
+SEN,Sénégal,2010,0.543
+SEN,Sénégal,2011,0.603
+SEN,Sénégal,2012,0.553
+SEN,Sénégal,2013,0.573
+SEN,Sénégal,2014,0.616
+SEN,Sénégal,2015,0.675
+SEN,Sénégal,2016,0.666
+SEN,Sénégal,2017,0.695
+SEN,Sénégal,2018,0.712
+SEN,Sénégal,2019,0.777
+SEN,Sénégal,2020,0.644
+SEN,Sénégal,2021,0.715
+SEN,Sénégal,2022,0.801
+SEN,Sénégal,2023,0.779
+SEN,Sénégal,2024,0.762
+TGO,Togo,1990,0.263
+TGO,Togo,1991,0.275
+TGO,Togo,1992,0.262
+TGO,Togo,1993,0.275
+TGO,Togo,1994,0.258
+TGO,Togo,1995,0.286
+TGO,Togo,1996,0.295
+TGO,Togo,1997,0.198
+TGO,Togo,1998,0.283
+TGO,Togo,1999,0.397
+TGO,Togo,2000,0.278
+TGO,Togo,2001,0.236
+TGO,Togo,2002,0.263
+TGO,Togo,2003,0.350
+TGO,Togo,2004,0.330
+TGO,Togo,2005,0.318
+TGO,Togo,2006,0.269
+TGO,Togo,2007,0.264
+TGO,Togo,2008,0.257
+TGO,Togo,2009,0.414
+TGO,Togo,2010,0.410
+TGO,Togo,2011,0.385
+TGO,Togo,2012,0.333
+TGO,Togo,2013,0.241
+TGO,Togo,2014,0.215
+TGO,Togo,2015,0.254
+TGO,Togo,2016,0.318
+TGO,Togo,2017,0.261
+TGO,Togo,2018,0.273
+TGO,Togo,2019,0.310
+TGO,Togo,2020,0.353
+TGO,Togo,2021,0.330
+TGO,Togo,2022,0.339
+TGO,Togo,2023,0.325
+TGO,Togo,2024,0.328
